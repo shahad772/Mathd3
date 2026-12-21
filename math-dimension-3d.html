@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Math Dimension 3D</title>
+<meta name="claude:search" content="منصة تعليمية تفاعلية عربية لرياضيات الصف الأول الثانوي بمجسمات ثلاثية الأبعاد. تضم أربعة فصول، والفصل الرابع «العلاقات في المثلث» مفعّل بأسئلة وشرح وحل ذكي. تشبه تطبيقات التمرين على الاختبارات بتصميم داكن.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0a1230;--bg2:#101b45;--card:#131f4d;--line:#26356e;--tx:#e8ecff;--mut:#94a0cf;--teal:#2dd4bf;--gold:#fbbf24;--ok:#10b981;--bad:#ef4444;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1a2a6c55,transparent),var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Segoe UI",Arial,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
+.logo{font-size:30px;font-weight:700;color:var(--gold);letter-spacing:0}
+.logo b{color:var(--teal)}
+.sub{color:var(--mut);font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.chc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;min-height:150px}
+.chc.live{border-color:var(--teal);box-shadow:0 0 24px #2dd4bf33}
+.chc.soon{opacity:.6;cursor:default}
+.chc h3{margin:6px 0 2px;font-size:19px}
+.chc small{color:var(--mut)}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
+.pill.on{background:var(--teal);color:#042;border-color:var(--teal)}
+.pill.wait{border-color:var(--gold);color:var(--gold)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
+nav button,.tabs button,.btn{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on,.tabs button.on{background:var(--teal);color:#032;border-color:var(--teal)}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.panel{background:var(--bg2);border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;margin:10px 0;color:#f5e6b0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.b{padding:2px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#07122e}
+.src{color:var(--mut);font-size:12px;margin-inline-start:auto}
+.body{display:grid;grid-template-columns:1fr;gap:14px}
+.body.f{grid-template-columns:1fr 1fr}
+@media(max-width:700px){.body.f{grid-template-columns:1fr}}
+.txt{font-size:17px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:start;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{background:#064e3b;border-color:var(--ok)}
+.opt.no{background:#4c1219;border-color:var(--bad)}
+.fig{height:260px;border-radius:12px;background:#0b1538;border:1px solid var(--line);position:relative;overflow:hidden}
+.fig canvas{display:block;touch-action:pan-y}
+.fig i{position:absolute;bottom:6px;inset-inline:0;text-align:center;font-size:11px;color:var(--mut);font-style:normal}
+.xp{border-inline-start:4px solid var(--teal);background:#0e2a4a;border-radius:10px;padding:10px 14px;margin-top:10px}
+.sm{border-inline-start:4px solid var(--gold);background:#2a2410;border-radius:10px;padding:10px 14px;margin-top:10px}
+.msg{color:#fca5a5;margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
+.hero{height:430px;position:relative;border-radius:18px;margin-bottom:18px;overflow:hidden;background:radial-gradient(500px 300px at 50% 55%,#12306a,#070d26);border:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;touch-action:pan-y}
+.ht{position:absolute;inset-inline:0;bottom:14px;text-align:center;pointer-events:none}
+.ht h1{margin:0;font-size:clamp(28px,7vw,52px);color:var(--gold);text-shadow:0 0 18px #fbbf2466,0 0 40px #2dd4bf55}
+.ht p{margin:0;color:var(--teal)}
+.law{background:#0e2a4a;border:1px solid var(--teal);border-radius:8px;padding:6px 12px;margin-bottom:8px}
+.law p{margin:2px 0 0}
+.sm ol{margin:6px 0 0;padding-inline-start:22px}
+.sm li{margin:3px 0}
+.mute{margin-inline-start:auto;font-size:18px;padding:4px 12px}
+.chc{position:relative;padding-inline-end:116px;background:linear-gradient(rgba(19,31,77,.55),rgba(19,31,77,.55)) padding-box,linear-gradient(135deg,#2dd4bf,#6366f1 50%,#fbbf24) border-box;border:1px solid transparent;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,box-shadow .25s}
+.chc.live,.chc.ready{border-color:transparent}
+.chc.live{box-shadow:0 0 28px #2dd4bf44}
+.chc:not(.soon):hover{transform:translateY(-4px);box-shadow:0 0 32px #2dd4bf66,0 0 64px #fbbf2422}
+.chc.soon{filter:saturate(.55)}
+.ic{position:absolute;inset-inline-end:8px;top:50%;margin-top:-48px;width:96px;height:96px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{text-align:center;padding:14px 8px;border-radius:14px;background:linear-gradient(rgba(19,31,77,.55),rgba(19,31,77,.55)) padding-box,linear-gradient(135deg,#fbbf24,#2dd4bf) border-box;border:1px solid transparent;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat b{display:block;font-size:30px;color:var(--gold);line-height:1.3}
+.stat span{color:var(--mut);font-size:13px}
+.card{background:linear-gradient(rgba(19,31,77,.72),rgba(19,31,77,.72)) padding-box,linear-gradient(135deg,#2dd4bf88,#26356e 50%,#fbbf2488) border-box;border:1px solid transparent;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+footer{padding:30px 16px}
+.sig{font-size:18px;font-weight:700;background:linear-gradient(90deg,#22d3ee,#c084fc,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.spark{display:inline-block;color:#fbbf24;-webkit-text-fill-color:#fbbf24;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(1.35) rotate(20deg);opacity:.7}}
+:root{--bg:#0a0830;--bg2:#17135a;--card:#1d1766;--line:#3d3399;--teal:#22d3ee;--mut:#b0a8e8}
+body{background:radial-gradient(900px 500px at 85% -5%,#5b21b655,transparent),radial-gradient(700px 500px at 0% 100%,#0e749055,transparent),linear-gradient(160deg,#070726,#120a45 60%,#1a0b4d);background-attachment:fixed}
+.hero{background:radial-gradient(520px 320px at 50% 55%,#4c1d95,#0a0830)}
+.fig{background:radial-gradient(300px 200px at 50% 50%,#2a1a7a,#0a0830)}
+.card,.stat{position:relative}
+.card,.chc{box-shadow:0 12px 44px -14px #6366f188}
+.card::after,.chc::after,.stat::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(192,132,252,.25),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after,.chc:hover::after,.stat:hover::after{opacity:1}
+.card:hover{box-shadow:0 0 40px #8b5cf666}
+.pill.on,nav button.on,.tabs button.on{background:linear-gradient(90deg,#22d3ee,#8b5cf6);color:#fff;border-color:transparent}
+.btn.gold{background:linear-gradient(90deg,#fbbf2422,#c084fc22)}
+.opt:hover{border-color:#c084fc;box-shadow:0 0 16px #c084fc55}
+.glow-msg{margin:0 0 18px;padding:16px 20px;border-radius:16px;text-align:center;font-size:17px;background:linear-gradient(rgba(27,22,96,.6),rgba(27,22,96,.6)) padding-box,linear-gradient(120deg,#22d3ee,#c084fc,#fbbf24,#22d3ee) border-box;background-size:auto,300% 100%;border:1.5px solid transparent;box-shadow:0 0 34px #8b5cf655;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:0 0,300% 0}}
+.guide summary{cursor:pointer;font-weight:700;color:var(--gold);font-size:17px}
+.guide .gc{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+@media(max-width:700px){.guide .gc{grid-template-columns:1fr}}
+.gr{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}
+.gr span{width:70px}.gr i{display:block;height:8px;border-radius:6px}
+.modal{position:fixed;inset:0;background:rgba(5,4,30,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;z-index:50;padding:16px}
+.res{max-width:440px;width:100%;text-align:center;padding:26px;border-radius:20px;background:linear-gradient(#150f55f2,#150f55f2) padding-box,linear-gradient(135deg,#22d3ee,#8b5cf6,#fbbf24) border-box;border:2px solid transparent;box-shadow:0 0 60px #8b5cf688}
+.res h2{margin:4px 0}.tr{font-size:56px}.big{font-size:54px;color:var(--gold);font-weight:700;line-height:1.2}.pc{font-size:20px;color:var(--teal)}
+.rb{height:10px;background:#2a2470;border-radius:9px;overflow:hidden;margin:12px 0}.rb div{height:100%;background:linear-gradient(90deg,#22d3ee,#fbbf24)}
+.rt{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.cf{position:fixed;top:-14px;width:8px;height:14px;z-index:60;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.glow-msg,.spark{animation:none}}
+#arc{margin-inline-start:auto}.mute{margin-inline-start:0}
+.gm{position:relative;height:460px;border-radius:16px;overflow:hidden;border:1px solid var(--teal);background:#050520;box-shadow:0 0 40px #8b5cf655;user-select:none}
+.hud{position:absolute;top:8px;inset-inline:12px;display:flex;justify-content:space-between;z-index:2;font-weight:700;text-shadow:0 0 8px #000}
+.gq{position:absolute;top:42px;inset-inline:10px;text-align:center;z-index:2;background:rgba(20,15,80,.72);backdrop-filter:blur(8px);border:1px solid var(--teal);border-radius:12px;padding:6px 10px;min-height:38px;font-size:16px}
+.gov{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;background:rgba(5,4,30,.8);gap:10px;padding:16px}
+.gov:empty{display:none}
+.gc{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:14px;z-index:2;direction:ltr}
+.gc button{width:66px;height:54px;font-size:24px;border-radius:14px;background:rgba(30,20,110,.75);color:#fff;border:1px solid var(--teal);touch-action:manipulation;cursor:pointer}
+.neon{padding:14px;border-radius:20px;border:1px solid #22d3ee55;background:linear-gradient(transparent 94%,#22d3ee1f 94%) 0 0/100% 28px,linear-gradient(90deg,transparent 94%,#c026d31f 94%) 0 0/28px 100%,radial-gradient(700px 300px at 50% 0,#6d28d955,transparent);box-shadow:0 0 50px #c026d322 inset}
+.neon h2{text-shadow:0 0 12px #22d3ee,0 0 30px #c026d3;font-size:26px}
+.chc.gate{padding-inline-end:18px;min-height:0;background:linear-gradient(rgba(10,8,48,.8),rgba(10,8,48,.8)) padding-box,linear-gradient(135deg,#22d3ee,#c026d3,#fbbf24) border-box}
+.pv{height:120px;border-radius:12px;position:relative;overflow:hidden;margin-bottom:10px;border:1px solid #ffffff22}
+.pv i{position:absolute;display:block}
+.pv1{background:linear-gradient(#12041a,#2a0a3a)}
+.pv1::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 18px,#22d3ee 18px 20px);opacity:.7;animation:lz 1.4s linear infinite}
+.pv1::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fbbf24aa 0 14%,transparent 14% 86%,#fbbf24aa 86%);box-shadow:0 0 30px #f43f5e inset}
+@keyframes lz{to{background-position:0 40px}}
+.pv2{background:linear-gradient(#0a0830,#241070)}
+.pv2 .rl{left:-20%;right:-20%;bottom:-70%;height:200%;transform:perspective(150px) rotateX(62deg);background:repeating-linear-gradient(90deg,transparent 0 56px,#22d3ee 56px 60px),repeating-linear-gradient(0deg,transparent 0 30px,#8b5cf6 30px 33px);animation:rl 1s linear infinite;box-shadow:0 0 30px #22d3ee88}
+@keyframes rl{to{background-position:0 33px,0 33px}}
+.bb{left:12%;right:12%;top:26px;height:10px;border-radius:6px;background:#fbbf24;box-shadow:0 0 18px #fbbf24}
+.pv3{background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#fff,transparent),radial-gradient(2px 2px at 40% 70%,#c084fc,transparent),linear-gradient(#050520,#1a0b4d)}
+.pv3 .bb{top:62px;left:0;right:0;height:8px;background:#22d3ee;box-shadow:0 0 16px #22d3ee}
+.tri{width:22px;height:22px;clip-path:polygon(50% 0,0 100%,100% 100%);background:linear-gradient(#fbbf24,#c026d3);animation:fl 2.4s ease-in-out infinite}
+.t1{left:18%;top:20px}.t2{left:52%;top:84px;animation-delay:.8s}.t3{left:78%;top:30px;animation-delay:1.5s}
+@keyframes fl{50%{transform:translateY(-14px) rotate(25deg)}}
+.pv4{background:linear-gradient(#1b3a8a,#7c3aed 70%,#f0abfc)}
+.isl{width:60px;height:16px;border-radius:50%;background:linear-gradient(#34d399,#065f46);box-shadow:0 10px 0 -4px #78350f;animation:fl 3s ease-in-out infinite}
+.i1{left:10%;top:76px}.i2{left:62%;top:28px;animation-delay:1s}
+.pl{left:40%;top:50px;width:30px;height:16px;background:#22d3ee;clip-path:polygon(0 50%,100% 0,70% 50%,100% 100%);box-shadow:0 0 20px #22d3ee;filter:drop-shadow(0 0 8px #22d3ee);animation:fl 2s ease-in-out infinite}
+#rvb{margin-inline-start:auto}#arc{margin-inline-start:0}
+.mh-dot{position:fixed;right:16px;bottom:18px;width:60px;height:60px;border-radius:50%;z-index:41;background:radial-gradient(circle at 30% 30%,#c084fc,#22d3ee);box-shadow:0 0 24px #22d3ee,0 0 50px #8b5cf6;display:grid;place-items:center;font-size:26px;cursor:pointer;touch-action:none;animation:pu 2.4s ease-in-out infinite}
+.mh-dot small{position:absolute;bottom:-16px;font-size:10px;color:#fff;white-space:nowrap;text-shadow:0 0 6px #000}
+@keyframes pu{50%{box-shadow:0 0 36px #22d3ee,0 0 80px #c026d3}}
+.mhw{position:fixed;right:16px;bottom:96px;width:min(380px,92vw);height:480px;max-height:80vh;z-index:42;display:flex;flex-direction:column;border-radius:18px;background:rgba(18,12,70,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #22d3ee88;box-shadow:0 0 40px #8b5cf688;overflow:hidden}
+.mhw[hidden]{display:none}.mhw.max{left:8px!important;top:8px!important;right:8px!important;bottom:8px!important;width:auto;height:auto;max-height:none}.mhw.min{height:auto}.mhw.min .mhb,.mhw.min .mhf{display:none}
+.mhh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:linear-gradient(90deg,#22d3ee33,#8b5cf655);cursor:grab;touch-action:none;font-weight:700}
+.mhh button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:2px 8px}
+.mhb{flex:1;overflow-y:auto;padding:10px}.bu,.ba{max-width:88%;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:14.5px;line-height:1.8}
+.bu{background:linear-gradient(90deg,#6d28d9,#22d3ee88);margin-inline-start:auto}.ba{background:#1d1766;border:1px solid #3d3399}
+.chip{display:inline-block;margin:3px;padding:3px 10px;border-radius:99px;border:1px solid var(--teal);background:none;color:var(--tx);font:inherit;font-size:12px;cursor:pointer}
+.mhf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}.mhf input{flex:1;background:#0e0a38;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+.rv{margin:10px 0}.rv .b{background:linear-gradient(90deg,#22d3ee,#c084fc);margin-inline-start:8px}.rv p{margin:6px 0}
+.tm span{display:inline-block;margin:4px;padding:4px 16px;border-radius:99px;background:linear-gradient(90deg,#22d3ee44,#c084fc44);border:1px solid #c084fc}
+</style>
+</head>
+<body>
+<header onclick="S.ch=null;draw()"><div class="logo ltr">Math <b>Dimension</b> 3D</div><div class="sub">الرياضيات للصف الأول الثانوي</div><button class="btn" id="rvb" onclick="event.stopPropagation();S.ch='review';draw()">ملخص الاختبار النهائي 📚</button><button class="btn gold" id="arc" onclick="event.stopPropagation();S.ch='arcade';draw()">صالة الألعاب 3D 🎮</button><button class="btn mute" id="mute" aria-label="كتم الصوت أو تشغيله" onclick="event.stopPropagation();sfx.toggle()">🔊</button></header>
+<main id="app"></main>
+<footer><div class="sig"><span class="spark">✦</span> تصميم وتطوير: شهد آدم | <span class="ltr">Math Dimension 3D</span> <button class="btn" style="padding:3px 12px;margin-inline-start:8px" onclick="showTeam()">فريق العمل ✨</button></div><div>الأشكال توضيحية، ويُعتمد على البيانات المكتوبة عليها.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== DATA LAYER: one registry; add a chapter with registerChapter(n, lessons) ===== */
+const CHAPTERS=[
+ {n:1,ar:'التبرير والبرهان',en:'Reasoning and Proof',status:'soon',lessons:[]},
+ {n:2,ar:'التوازي والتعامد',en:'Parallel and Perpendicular Lines',status:'soon',lessons:[]},
+ {n:3,ar:'المثلثات المتطابقة',en:'Congruent Triangles',status:'ready',lessons:[
+  {id:'c3l1',ar:'تصنيف المثلثات',real:'',items:[]},{id:'c3l2',ar:'زوايا المثلثات',real:'',items:[]},{id:'c3l3',ar:'المثلثات المتطابقة',real:'',items:[]},
+  {id:'c3l4',ar:'إثبات تطابق المثلثات {{SSS, SAS}}',real:'',items:[]},{id:'c3l5',ar:'إثبات تطابق المثلثات {{ASA, AAS}}',real:'',items:[]},
+  {id:'c3l6',ar:'المثلثات المتطابقة الضلعين والمتطابقة الأضلاع',real:'',items:[]},{id:'c3l7',ar:'المثلثات والبرهان الإحداثي',real:'',items:[]}]},
+ {n:4,ar:'العلاقات في المثلث',en:'Relationships in Triangles',status:'live',lessons:[]}
+];
+function registerChapter(n,lessons){const c=CHAPTERS.find(x=>x.n===n);c.lessons=lessons;c.status='live'}
+const TYPES={mcq:'اختيار من متعدد',tf:'صواب وخطأ',blank:'أكمل الفراغ',essay:'أسئلة مقالية'};
+const LV={'التذكر':'#60a5fa','الفهم':'#34d399','التطبيق':'#fbbf24','التحليل':'#fb923c','التقويم':'#f472b6','الإبداع':'#a78bfa'};
+const DF={'سهل':'#4ade80','متوسط':'#fbbf24','صعب':'#f87171'};
+const TF=['صواب','خطأ'];
+/* ===== Chapter 4 figures ===== */
+const TRI={A:[0,3.2],B:[-3.6,-1.8],C:[3.6,-1.8],D:[0,-1.8],E:[1.8,.7],F:[-1.8,.7],G:[0,-.13]};
+const FIG={
+ bis:{pts:{A:[-3.5,0],B:[3.5,0],C:[0,3.5],D:[0,0]},faces:[['A','B','C']],segs:[['A','B'],['C','D'],['C','B','CB = 2x + 9'],['C','A','CA = ?',1,'CA = 21']]},
+ med1:{pts:TRI,faces:[['A','B','C']],segs:[['A','B'],['B','C'],['C','A'],['A','D','AD = 18'],['B','E'],['C','F'],['A','G','AG = ?',1,'AG = 12']]},
+ med2:{pts:TRI,faces:[['A','B','C']],segs:[['A','B'],['B','C'],['C','A'],['A','D'],['C','F'],['G','E','GE = 5'],['B','G','BE = ?',1,'BE = 15']]},
+ pqr:{pts:{P:[.76,2.55],Q:[-3.3,0],R:[3.3,0]},faces:[['P','Q','R']],segs:[['P','Q','PQ = 8'],['Q','R','QR = 11'],['P','R','PR = 6']]},
+ t10:{pts:{A:[-2.5,0],B:[2.5,0],C:[.6,1.62]},faces:[['A','B','C']],segs:[['A','B','10'],['A','C','7'],['B','C','5']]},
+ t9:{pts:{A:[-2.25,0],B:[2.25,0],C:[.56,1.05]},faces:[['A','B','C']],segs:[['A','B','9 cm'],['B','C','4 cm'],['A','C','x = ?',1,'x = 6']]},
+ hinge:{pts:{B:[-4,-1],A:[-5.31,1.7],C:[-2.69,1.7],E:[3,-1],D:[1.19,1.4],F:[4.81,1.4]},faces:[['A','B','C'],['D','E','F']],tags:[['52°',-4,-.2],['74°',3,-.2]],arcs:[['B',64,116],['E',53,127]],
+  segs:[['B','A'],['B','C'],['E','D'],['E','F'],['D','F','DF'],['A','C','AC ?',1,'AC < DF']]}
+};
+/* ===== Chapter 4 content (from the worksheet; src = section + number) ===== */
+registerChapter(4,[
+{id:'c4l1',ar:'المنصفات في المثلث',real:'يحدد مهندسو الديكور والمدن موقع مصباح أو محطة خدمة على أبعاد متساوية من ثلاث نقاط بالعمود المنصف، ويضع المهندسون نافورة أو أنبوباً يمس ثلاثة أسوار عند مركز الدائرة الداخلية. وفي الجسور تتوزع الأحمال بالتساوي عند نقاط تُحدد بالطريقة نفسها.',items:[
+ {id:'A1',ty:'mcq',lv:'التذكر',df:'سهل',q:'المستقيم العمودي على قطعة مستقيمة عند نقطة منتصفها يسمى:',o:['العمود المنصف','القطعة المتوسطة','الارتفاع','منصف الزاوية'],a:0,w:'العمود المنصف لقطعة مستقيمة هو المستقيم العمودي عليها عند نقطة منتصفها.',st:'استبعاد الخيارات',sm:'«عمودي + عند المنتصف» يجمع شرطين، والشرطان معاً لا يحققهما إلا العمود المنصف.'},
+ {id:'A4',ty:'mcq',lv:'التذكر',df:'سهل',q:'نقطة تلاقي منصفات زوايا المثلث تسمى:',o:['مركز الدائرة الخارجية للمثلث','مركز الدائرة الداخلية للمثلث','مركز المثلث','ملتقى الارتفاعات'],a:1,w:'تتلاقى منصفات زوايا المثلث في نقطة هي مركز الدائرة الداخلية للمثلث (التي تمس أضلاعه).',st:'استبعاد الخيارات',sm:'منصفات الزوايا ← بعد متساوٍ عن الأضلاع ← دائرة داخلية.'},
+ {id:'A5',ty:'mcq',lv:'التطبيق',df:'متوسط',q:'في الشكل، إذا كان {{CB = 2x + 9}} و {{CA = 4x − 3}}، فإن {{CA}} يساوي:',o:['{{6}}','{{12}}','{{15}}','{{21}}'],a:3,w:'على العمود المنصف {{CA = CB}}، أي {{4x − 3 = 2x + 9}} ومنه {{x = 6}} و {{CA = 4(6) − 3 = 21}}.',st:'الاختصار الجبري',sm:'ساوِ العبارتين مباشرة: {{2x = 12}} ← {{x = 6}} ← {{CA = 21}}.',f:'bis'},
+ {id:'B2',ty:'tf',lv:'التذكر',df:'سهل',q:'مركز الدائرة الداخلية للمثلث هو نقطة تلاقي الأعمدة المنصفة لأضلاعه.',o:TF,a:1,w:'التصويب: هو نقطة تلاقي منصفات زواياه، أما نقطة تلاقي الأعمدة المنصفة فهي مركز الدائرة الخارجية.',st:'التفكير العكسي',sm:'ابدأ من الاسم: «داخلية» ← تمس الأضلاع ← تعتمد على منصفات الزوايا، لا الأعمدة.'},
+ {id:'B3',ty:'tf',lv:'الفهم',df:'سهل',q:'كل نقطة على منصف زاوية تكون على بعدين متساويين من ضلعيها.',o:TF,a:0,w:'هذه نظرية منصف الزاوية.',st:'التعويض المباشر',sm:'جرّب نقطة على المنصف: البعدان العموديان على الضلعين متساويان دائماً.'}]},
+{id:'c4l2',ar:'القطع المتوسطة والارتفاعات في المثلث',real:'نقطة مركز المثلث هي نقطة الاتزان: يستعملها المصممون لتثبيت دعامة واحدة تحمل لوحة أو سقفاً مثلثاً، ويستعملها مهندسو الطيران لتحديد مركز ثقل الأجنحة الدلتا.',items:[
+ {id:'A11',ty:'mcq',lv:'التذكر',df:'سهل',q:'نقطة تلاقي القطع المتوسطة في المثلث تسمى:',o:['ملتقى الارتفاعات','مركز المثلث','مركز الدائرة الداخلية للمثلث','مركز الدائرة الخارجية للمثلث'],a:1,w:'تتلاقى القطع المتوسطة الثلاث في نقطة تسمى مركز المثلث (نقطة اتزانه).',st:'استبعاد الخيارات',sm:'«متوسطة» ← مركز المثلث (نقطة الاتزان).'},
+ {id:'A13',ty:'mcq',lv:'التطبيق',df:'متوسط',q:'في الشكل، إذا كان {{AD = 18}}، فإن {{AG}} يساوي:',o:['{{6}}','{{9}}','{{12}}','{{27}}'],a:2,w:'{{AG = (2/3) × AD = (2/3) × 18 = 12}}.',st:'التعويض المباشر',sm:'{{AG}} ثلثا القطعة المتوسطة: {{18 ÷ 3 × 2 = 12}}.',f:'med1'},
+ {id:'A14',ty:'mcq',lv:'التطبيق',df:'متوسط',q:'في الشكل، إذا كان {{GE = 5}}، فإن {{BE}} يساوي:',o:['{{10}}','{{7.5}}','{{20}}','{{15}}'],a:3,w:'{{GE = (1/3) BE}}، إذن {{BE = 3 × 5 = 15}}.',st:'التفكير العكسي',sm:'{{GE}} هو الثلث الأقرب إلى الضلع، فالمتوسطة كاملة {{= 3 × 5 = 15}}.',f:'med2'},
+ {id:'B14',ty:'tf',lv:'التحليل',df:'متوسط',q:'يقع ملتقى الارتفاعات في المثلث المنفرج الزاوية داخل المثلث.',o:TF,a:1,w:'التصويب: يقع خارج المثلث.',st:'استبعاد الخيارات',sm:'ملتقى الارتفاعات داخلي للحاد، وعند رأس القائمة للقائم، وخارجي للمنفرج.'}]},
+{id:'c4l3',ar:'المتباينات في المثلث',real:'في الجسور والأبراج تُحمَّل الأضلاع الأطول بالزوايا الأكبر في الشبكات المثلثية، ويستعمل الطيارون المقارنة بين المسافات والزوايا لتقدير أطول مسارات الطيران.',items:[
+ {id:'A20',ty:'mcq',lv:'التطبيق',df:'متوسط',q:'ترتيب زوايا المثلث {{PQR}} في الشكل من الأصغر إلى الأكبر:',o:['{{∠Q, ∠P, ∠R}}','{{∠Q, ∠R, ∠P}}','{{∠R, ∠Q, ∠P}}','{{∠P, ∠R, ∠Q}}'],a:1,w:'أقصر الأضلاع {{PR = 6}} يقابل {{∠Q}}، ثم {{PQ = 8}} يقابل {{∠R}}، وأطولها {{QR = 11}} يقابل {{∠P}}.',st:'استبعاد الخيارات',sm:'أقصر ضلع {{PR = 6}} يقابل {{∠Q}} ← الأصغر أولاً، وأطول ضلع {{QR = 11}} يقابل {{∠P}} ← الأكبر أخيراً.',f:'pqr'},
+ {id:'B17',ty:'tf',lv:'التذكر',df:'سهل',q:'في أي مثلث تقابل أكبر الزوايا أطول الأضلاع.',o:TF,a:0,w:'في أي مثلث يقابل أطول الأضلاع أكبر الزوايا، ويقابل أقصرها أصغرها.',st:'التعويض المباشر',sm:'جرّب مثلثاً قائماً: الوتر أطول ضلع والقائمة أكبر زاوية.'}]},
+{id:'c4l4',ar:'البرهان غير المباشر',real:'يستعمله المهندسون والمحققون لإثبات أن تصميماً مستحيل: نفترض إمكانه ثم نصل إلى تناقض، كما في إثبات أن جسراً بأبعاد معينة لا يمكن أن يُبنى.',items:[
+ {id:'A27',ty:'mcq',lv:'التذكر',df:'سهل',q:'الخطوة الأولى في كتابة البرهان غير المباشر هي:',o:['كتابة المعطيات فقط','إثبات النتيجة مباشرة','افتراض أن النتيجة المطلوب إثباتها خاطئة','رسم مستقيم مساعد'],a:2,w:'نبدأ البرهان غير المباشر بافتراض أن النتيجة المطلوب إثباتها خاطئة، ثم نصل إلى تناقض.',st:'استبعاد الخيارات',sm:'كلمة «غير مباشر» تستبعد «إثبات النتيجة مباشرة»، فيبقى افتراض نفي النتيجة.'},
+ {id:'A28',ty:'mcq',lv:'التطبيق',df:'سهل',q:'الافتراض الذي يبدأ به البرهان غير المباشر لإثبات أن {{x > 5}} هو:',o:['{{x = 5}}','{{x < 5}}','{{x ≥ 5}}','{{x ≤ 5}}'],a:3,w:'نفي {{x > 5}} هو {{x ≤ 5}} (أي {{x < 5}} أو {{x = 5}}).',st:'التفكير العكسي',sm:'النفي الكامل لـ «أكبر من» هو «أصغر من أو يساوي».'},
+ {id:'B30',ty:'tf',lv:'التقويم',df:'صعب',q:'إذا أدى الافتراض في البرهان غير المباشر إلى تناقض، فإن الافتراض صحيح والنتيجة الأصلية خاطئة.',o:TF,a:1,w:'التصويب: يكون الافتراض خاطئاً، والنتيجة الأصلية صحيحة.',st:'التفكير العكسي',sm:'التناقض لا يأتي من نتيجة صحيحة؛ فالخطأ في الافتراض نفسه.'}]},
+{id:'c4l5',ar:'متباينة المثلث',real:'يتحقق المهندسون من أن ثلاث قطع حديد أو خشب تصلح لإنشاء إطار مثلثي (سقف أو جسر شبكي) قبل القص، وتستعملها أنظمة الملاحة الجوية لحساب أقصر مسار ومدى المسافات الممكنة بين نقطتين.',items:[
+ {id:'A36',ty:'mcq',lv:'التطبيق',df:'سهل',q:'أي مجموعات الأطوال الآتية يمكن أن تكون أطوال أضلاع مثلث؟',o:['{{3, 4, 8}}','{{5, 7, 10}}','{{2, 6, 8}}','{{1, 1, 3}}'],a:1,w:'{{5 + 7 = 12 > 10}}، فالأطوال {{5, 7, 10}} تكون مثلثاً، أما الباقي فلا تكون.',st:'استبعاد الخيارات',sm:'اجمع الأصغرين وقارن بالأكبر: {{3+4<8}} ✗، {{2+6=8}} ✗، {{1+1<3}} ✗، {{5+7>10}} ✓.',f:'t10'},
+ {id:'A39',ty:'mcq',lv:'التحليل',df:'متوسط',q:'طولا ضلعين في مثلث {{9 cm}} و {{4 cm}}. أصغر عدد طبيعي يمكن أن يمثل طول الضلع الثالث:',o:['{{6}}','{{5}}','{{13}}','{{4}}'],a:0,w:'{{9 − 4 < x < 9 + 4}}، أي {{5 < x < 13}}، وأصغر عدد طبيعي أكبر من 5 هو {{6}}.',st:'الاختصار الجبري',sm:'الحد الأدنى {{9 − 4 = 5}} غير مشمول ← أصغر عدد صحيح {{6}}.',f:'t9'},
+ {id:'B33',ty:'tf',lv:'التطبيق',df:'سهل',q:'الأطوال {{5}} و {{6}} و {{12}} يمكن أن تكون أطوال أضلاع مثلث.',o:TF,a:1,w:'التصويب: لا يمكن؛ لأن {{5 + 6 = 11 < 12}}.',st:'التعويض المباشر',sm:'{{5 + 6 = 11}} وهو أقل من {{12}} ← لا مثلث.'}]},
+{id:'c4l6',ar:'المتباينات في مثلثين',real:'مبدأ المفصلة: كلما اتسعت الزاوية بين ذراعين ثابتي الطول زاد البعد بين طرفيهما. يظهر في أذرع الرافعات وجسور الفتح (الجسور المتحركة) وجنيحات الطائرات المتحركة.',items:[
+ {id:'A44',ty:'mcq',lv:'التطبيق',df:'متوسط',q:'بدراسة الشكل، العلاقة الصحيحة بين {{DF}} و {{AC}}، علماً أن {{BC ≅ EF}} و {{AB ≅ DE}}، {{m∠B = 52°}}، {{m∠E = 74°}}:',o:['{{AC > DF}}','{{AC < DF}}','{{AC = DF}}','لا يمكن تحديدها'],a:1,w:'الضلعان متطابقان والزاوية المحصورة {{52°}} أصغر من {{74°}}، فإن {{AC < DF}} وفق متباينة {{SAS}}.',st:'استبعاد الخيارات',sm:'ضلعان ثابتان، والزاوية الأصغر ({{52°}}) تعطي الضلع الثالث الأقصر ← {{AC < DF}}.',f:'hinge'},
+ {id:'B45',ty:'tf',lv:'التقويم',df:'صعب',q:'تنطبق متباينة {{SAS}} حتى لو لم يكن الضلعان المتناظران متطابقين.',o:TF,a:1,w:'التصويب: يشترط فيها تطابق الضلعين المتناظرين المحيطين بالزاويتين.',st:'استبعاد الخيارات',sm:'كلمة «متباينة المفصلة» تعني ضلعين متطابقين في المثلثين؛ بدونهما لا تصح المقارنة.'}]}
+]);
+/* ===== Smart solutions: law + strategy + tiny steps ===== */
+const SMART={
+A1:{law:`تعريف العمود المنصف: عمودي على القطعة + يمر بمنتصفها.`,steps:[`اقرأ الوصف: المستقيم «عمودي» على القطعة، أي يصنع زاوية قائمة {{90°}}.`,`ويمر بنقطة «منتصفها»، أي يقسمها إلى جزأين متساويين.`,`استبعد: القطعة المتوسطة (تخص المثلث) والارتفاع (لا يمر بالمنتصف بالضرورة) ومنصف الزاوية (يخص زاوية).`,`الجواب: العمود المنصف.`]},
+A4:{law:`نظرية منصفات زوايا المثلث: تتلاقى في مركز الدائرة الداخلية.`,steps:[`المطلوب اسم نقطة تلاقي «منصفات الزوايا».`,`منصف الزاوية نقطته على بعدين متساويين من ضلعي الزاوية.`,`إذن نقطة التلاقي على بعد واحد من الأضلاع الثلاثة، فهي مركز الدائرة التي تمس الأضلاع من الداخل.`,`الجواب: مركز الدائرة الداخلية للمثلث.`]},
+A5:{law:`نظرية العمود المنصف: كل نقطة عليه على بعدين متساويين من طرفي القطعة، أي {{CA = CB}}.`,steps:[`النقطة {{C}} على العمود المنصف، فنكتب {{4x − 3 = 2x + 9}}.`,`اطرح {{2x}} من الطرفين: {{4x − 2x = 2x}}، فتصبح {{2x − 3 = 9}}.`,`أضف {{3}} للطرفين: {{9 + 3 = 12}}، فتصبح {{2x = 12}}.`,`اقسم على {{2}}: {{12 ÷ 2 = 6}}، إذن {{x = 6}}.`,`عوّض في {{CA}}: {{4 × 6 = 24}} ثم {{24 − 3 = 21}}.`,`تحقق من {{CB}}: {{2 × 6 = 12}} ثم {{12 + 9 = 21}} ✓ (نفس القيمة).`]},
+B2:{law:`مركز الدائرة الداخلية = تلاقي منصفات الزوايا، والخارجية = تلاقي الأعمدة المنصفة.`,steps:[`العبارة تقول إن الداخلية تأتي من الأعمدة المنصفة.`,`الصحيح: الداخلية تأتي من منصفات الزوايا.`,`إذن العبارة خطأ.`]},
+B3:{law:`نظرية منصف الزاوية: كل نقطة عليه على بعدين متساويين من ضلعي الزاوية.`,steps:[`خذ أي نقطة على منصف الزاوية.`,`ارسم منها عمودين على ضلعي الزاوية.`,`طولا العمودين متساويان، وهذا نص النظرية.`,`إذن العبارة صواب.`]},
+A11:{law:`نظرية القطع المتوسطة: تتلاقى في نقطة واحدة تسمى مركز المثلث.`,steps:[`القطعة المتوسطة تصل رأساً بمنتصف الضلع المقابل.`,`الثلاث قطع متوسطة تلتقي في نقطة واحدة.`,`اسمها مركز المثلث (نقطة الاتزان).`]},
+A13:{law:`نظرية مركز المثلث: يبعد عن الرأس ثلثي طول القطعة المتوسطة، أي {{AG = (2/3) AD}}.`,steps:[`{{AD = 18}} هي القطعة المتوسطة كاملة.`,`اقسمها على {{3}} لتحصل على ثلث واحد: {{18 ÷ 3 = 6}}.`,`{{AG}} ثلثان، فاضرب في {{2}}: {{6 × 2 = 12}}.`,`تحقق: الثلث الباقي {{GD = 6}} و {{12 + 6 = 18}} ✓.`]},
+A14:{law:`نظرية مركز المثلث: {{GE}} ثلث القطعة المتوسطة {{BE}}.`,steps:[`المعطى {{GE = 5}} وهو ثلث {{BE}}.`,`{{BE}} كاملة تساوي ثلاثة أثلاث، فاضرب في {{3}}: {{5 × 3 = 15}}.`,`تحقق: {{BG}} ثلثان = {{5 × 2 = 10}} و {{10 + 5 = 15}} ✓.`]},
+B14:{law:`موقع ملتقى الارتفاعات: داخل الحاد، وعند رأس القائمة، وخارج المنفرج.`,steps:[`المثلث في العبارة منفرج الزاوية.`,`في المنفرج يقع ملتقى الارتفاعات خارج المثلث.`,`العبارة تقول «داخل»، إذن خطأ.`]},
+A20:{law:`في أي مثلث يقابل الضلعُ الأطول الزاويةَ الأكبر، والأقصر الأصغر.`,steps:[`رتب الأضلاع: {{6 < 8 < 11}}.`,`ابحث عن الزاوية المقابلة لكل ضلع: {{PR = 6}} تقابل {{∠Q}}، و{{PQ = 8}} تقابل {{∠R}}، و{{QR = 11}} تقابل {{∠P}}.`,`رتب الزوايا من الأصغر للأكبر بنفس ترتيب أضلاعها: {{∠Q, ∠R, ∠P}}.`]},
+B17:{law:`في أي مثلث يقابل الضلعُ الأطول الزاويةَ الأكبر.`,steps:[`العبارة تقول إن أكبر زاوية تقابل أطول ضلع.`,`هذا هو نص النظرية تماماً.`,`إذن العبارة صواب.`]},
+A27:{law:`البرهان غير المباشر: نفترض أن النتيجة خاطئة ثم نصل إلى تناقض.`,steps:[`كلمة «غير مباشر» تعني أننا لا نثبت النتيجة مباشرة.`,`نستبعد «إثبات النتيجة مباشرة».`,`نبدأ بافتراض أن النتيجة المطلوبة خاطئة.`]},
+A28:{law:`نفي العبارة: عكس «أكبر من» هو «أصغر من أو يساوي».`,steps:[`النتيجة المطلوبة: {{x > 5}}.`,`افتراضنا يجب أن يكون عكسها، أي {{x}} ليست أكبر من {{5}}.`,`الأعداد التي ليست أكبر من {{5}} هي الأصغر منها أو {{5}} نفسه.`,`إذن الافتراض: {{x ≤ 5}}.`]},
+B30:{law:`البرهان غير المباشر: التناقض يعني أن الافتراض خاطئ.`,steps:[`وصلنا إلى تناقض، فالخطأ في الافتراض.`,`إذن الافتراض خاطئ والنتيجة الأصلية صحيحة.`,`العبارة عكس ذلك، إذن خطأ.`]},
+A36:{law:`متباينة المثلث: مجموع أي ضلعين أكبر من الضلع الثالث.`,steps:[`في كل خيار اجمع أصغر عددين وقارنه بالأكبر.`,`{{3 + 4 = 7}} وهو ليس أكبر من {{8}} ✗.`,`{{5 + 7 = 12}} وهو أكبر من {{10}} ✓.`,`{{2 + 6 = 8}} ليس أكبر من {{8}} ✗، و{{1 + 1 = 2}} ليس أكبر من {{3}} ✗.`,`الجواب: {{5, 7, 10}}.`]},
+A39:{law:`متباينة المثلث: الضلع الثالث {{x}} أكبر من الفرق وأصغر من المجموع.`,steps:[`احسب الفرق: {{9 − 4 = 5}}.`,`احسب المجموع: {{9 + 4 = 13}}.`,`إذن {{5 < x < 13}}.`,`{{5}} نفسه غير مسموح لأن {{x}} أكبر منه، فأصغر عدد طبيعي هو {{6}}.`]},
+B33:{law:`متباينة المثلث: مجموع أي ضلعين أكبر من الضلع الثالث.`,steps:[`اجمع أصغر ضلعين: {{5 + 6 = 11}}.`,`قارن بالأكبر: {{11}} أقل من {{12}}.`,`لا تتحقق المتباينة، إذن العبارة خطأ.`]},
+A44:{law:`متباينة {{SAS}} (المفصلة): بضلعين متطابقين، الزاوية المحصورة الأصغر يقابلها الضلع الثالث الأقصر.`,steps:[`الضلعان متطابقان: {{AB ≅ DE}} و {{BC ≅ EF}}.`,`قارن الزاويتين المحصورتين: {{52°}} أقل من {{74°}}.`,`الزاوية الأصغر تعطي الضلع الثالث الأقصر.`,`{{AC}} يقابل {{52°}} إذن {{AC < DF}}.`]},
+B45:{law:`متباينة {{SAS}}: تشترط تطابق ضلعين في المثلثين.`,steps:[`العبارة تقول إنها تعمل بدون تطابق الضلعين.`,`لكن المقارنة لا تصح إلا إذا طابق ضلعان ضلعين.`,`إذن العبارة خطأ.`]}
+};
+function smartHTML(it){const s=it.steps?{law:it.law,steps:it.steps}:(SMART[it.id]||{law:"",steps:[it.sm]});return `<div class="sm"><div class="law"><b>القانون أو المتباينة المستخدمة</b><p>${T(s.law)}</p></div><b>⚡ الاستراتيجية الذكية: ${it.st}</b><ol>${s.steps.map(x=>`<li>${T(x)}</li>`).join('')}</ol></div>`}
+/* ===== Hero: giant glowing pyramid ===== */
+function hero(el){
+ const w=el.clientWidth||320,h=el.clientHeight||340,r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(w,h);r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.prepend(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,w/h,.1,100);cam.position.set(0,.3,10);
+ const g=new THREE.Group();sc.add(g);
+ const pyr=(s,c,k,op)=>{const geo=new THREE.ConeGeometry(s*k,s*1.5*k,4);geo.rotateY(Math.PI/4);return [new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending})),new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op*.08,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}))]};
+ [[1,1],[1.03,.5],[1.06,.28],[1.1,.14]].forEach(a=>g.add(...pyr(2.6,0x2dd4bf,a[0],a[1])));
+ const inner=new THREE.Group();[[1,1],[1.05,.4]].forEach(a=>inner.add(...pyr(1.5,0xfbbf24,a[0],a[1])));inner.rotation.z=Math.PI;g.add(inner);
+ const N=420,pos=new Float32Array(N*3),ang=[];for(let i=0;i<N;i++){const a=Math.random()*6.28,rad=2.2+Math.random()*2.2;ang.push([a,rad,(Math.random()-.5)*4,.2+Math.random()*.6]);pos[i*3]=Math.cos(a)*rad;pos[i*3+1]=ang[i][2];pos[i*3+2]=Math.sin(a)*rad}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xfbbf24,size:.07,transparent:true,opacity:.9,blending:THREE.AdditiveBlending}));sc.add(pts);
+ sc.add(new THREE.AmbientLight(0xffffff,.7));const pl=new THREE.PointLight(0x2dd4bf,2.5,40);pl.position.set(4,4,6);sc.add(pl);
+ const edge=(gm,c)=>new THREE.LineSegments(new THREE.EdgesGeometry(gm),new THREE.LineBasicMaterial({color:c,blending:THREE.AdditiveBlending}));
+ const prism=new THREE.Group();{const gm=new THREE.CylinderGeometry(.75,.75,1.5,3);prism.add(new THREE.Mesh(gm,new THREE.MeshStandardMaterial({color:0x7dd3fc,transparent:true,opacity:.3,roughness:.1,metalness:.6})),edge(gm,0xbae6fd))}prism.position.set(-3.8,1.2,-1);sc.add(prism);
+ const cube=new THREE.Group();{const gm=new THREE.BoxGeometry(1.1,1.1,1.1);cube.add(new THREE.Mesh(gm,new THREE.MeshBasicMaterial({color:0x2dd4bf,transparent:true,opacity:.1})),edge(gm,0x5eead4))}cube.position.set(3.8,-1.2,0);sc.add(cube);
+ const gem=new THREE.Group();{const gm=new THREE.OctahedronGeometry(.6);gem.add(new THREE.Mesh(gm,new THREE.MeshStandardMaterial({color:0xfbbf24,transparent:true,opacity:.35,metalness:.7,roughness:.15})),edge(gm,0xfde68a))}gem.position.set(3.2,2.3,-1);sc.add(gem);
+ const ringMk=(R,c,tilt)=>{const o=new THREE.Group();o.add(new THREE.Mesh(new THREE.TorusGeometry(R,.018,8,160),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.8,blending:THREE.AdditiveBlending})));const sp=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),new THREE.MeshBasicMaterial({color:c}));sp.position.x=R;o.add(sp);o.rotation.x=tilt;sc.add(o);return o};
+ const rA=ringMk(3.9,0xfbbf24,1.2),rB=ringMk(4.7,0x2dd4bf,.5);
+ let tx=0,ty=0,t=0;const cv=r.domElement;
+ const mv=e=>{const b=cv.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5)*2;ty=((e.clientY-b.top)/b.height-.5)*2};
+ cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+ (function tick(){if(!document.body.contains(el)){r.dispose();return}requestAnimationFrame(tick);t+=.016;
+  g.rotation.y+=.006+(tx*.02);g.rotation.x+=((ty*.5)-g.rotation.x)*.05;g.position.y=.5+Math.sin(t)*.25;
+  inner.rotation.y-=.012;inner.rotation.x=Math.sin(t*.7)*.3;
+  prism.rotation.x+=.01;prism.rotation.y+=.014;prism.position.y=1.2+Math.sin(t*.9)*.3;cube.rotation.x+=.012;cube.rotation.y+=.009;cube.position.y=-1.2+Math.cos(t*.8)*.3;gem.rotation.y+=.02;gem.position.y=2.3+Math.sin(t*1.2)*.2;
+  rA.rotation.z+=.012;rB.rotation.z-=.008;sc.rotation.y+=((tx*.35)-sc.rotation.y)*.05;pl.position.x=4+tx*4;
+  const p=pg.attributes.position;for(let i=0;i<N;i++){ang[i][0]+=ang[i][3]*.01;p.array[i*3]=Math.cos(ang[i][0])*ang[i][1];p.array[i*3+2]=Math.sin(ang[i][0])*ang[i][1]}p.needsUpdate=true;
+  pts.rotation.x=g.rotation.x*.4;r.render(sc,cam)})()}
+/* ===== Sound (Web Audio) ===== */
+const sfx=(()=>{let ac=null,mute=false;
+ const ctx=()=>{if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ac.state==='suspended')ac.resume();return ac};
+ const tone=(f,t0,d,type,vol,f2)=>{const c=ctx();if(!c||mute)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02)};
+ return{coin(){tone(1318,0,.06,'square',.03,1760)},click(){tone(880,0,.07,'sine',.05,1320);tone(1760,.02,.05,'triangle',.02)},
+  fin(){[523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>tone(f,i*.12,.5,'sine',.07));tone(2093,.8,.8,'triangle',.03)},
+  win(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.09,.35,'sine',.07));tone(2093,.36,.5,'triangle',.025)},
+  err(){tone(220,0,.18,'triangle',.06,170);tone(165,.12,.22,'triangle',.05,140)},
+  toggle(){mute=!mute;document.getElementById('mute').textContent=mute?'🔇':'🔊';if(!mute)this.click()}}})();
+document.addEventListener('click',e=>{const b=e.target.closest('button,.chc:not(.soon),header');if(b&&!b.classList.contains('opt'))sfx.click()});
+/* ===== Chapter 3: ready for data =====
+ To add questions: CHAPTERS[2].lessons[i].items.push({id:'A1',ty:'mcq',lv,df,q,o,a,w,st,law,steps:[...],f:'c3_name'}) ;
+ add figures with registerFigures({c3_name:{pts,faces,segs,tags}}). Use the prefix c3_ for figure keys. */
+function registerFigures(o){Object.assign(FIG,o)}
+const R3=['يصنّف المهندسون الأسقف والجسور المثلثية بحسب الأضلاع والزوايا لاختيار الشكل الأقوى للحمل.','معرفة أن مجموع زوايا المثلث {{180°}} تساعد في حساب زوايا الدعامات المائلة في الجسور والأبراج.','تطابق القطع المصنعة يضمن أن كل ألواح الجسر أو الجناح متماثلة تماماً وقابلة للتبديل.','يتأكد المهندسون من تطابق هيكلين بقياس ثلاثة أضلاع أو ضلعين وزاوية دون قياس كل شيء.','يستعمل المساحون طريقة الزاويتين والضلع لتحديد مواقع بعيدة (كعرض نهر) دون عبوره.','المثلث المتطابق الضلعين يظهر في أسقف الهياكل والأبراج، والمتطابق الأضلاع في الشبكات الفراغية القوية.','يحدد مطورو الخرائط والملاحة مواقع النقاط وأبعادها بالإحداثيات لإثبات خصائص الأشكال حسابياً.'];
+CHAPTERS[2].lessons.forEach((l,i)=>l.real=R3[i]);
+/* ===== Stats ===== */
+
+function statsHTML(){const q=CHAPTERS.flatMap(c=>c.lessons.flatMap(l=>l.items));
+ const a=[[CHAPTERS.filter(c=>c.status==='live').length,'فصل مفعّل من 4'],[q.length,'سؤالاً جاهزاً'],[q.filter(i=>i.f).length,'مجسماً 3D تفاعلياً'],[S.solved,'إجابات صحيحة في هذه الجلسة']];
+ return '<div class="stats">'+a.map(x=>`<div class="stat"><b data-n="${x[0]}">0</b><span>${x[1]}</span></div>`).join('')+'</div>'}
+function countUp(){document.querySelectorAll('.stat b').forEach(b=>{const n=+b.dataset.n;let i=0;if(!n){b.textContent=0;return}const id=setInterval(()=>{i+=Math.max(1,Math.ceil(n/20));if(i>=n){i=n;clearInterval(id)}b.textContent=i},35)})}
+/* ===== 3D chapter icons ===== */
+function icon(el,k){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(96,96);r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=5.2;const col=[0xa78bfa,0x38bdf8,0xfbbf24,0x2dd4bf][k-1],g=new THREE.Group();sc.add(g);
+ const ed=(gm,x,y)=>{const o=new THREE.Group();o.add(new THREE.LineSegments(new THREE.EdgesGeometry(gm),new THREE.LineBasicMaterial({color:col})),new THREE.Mesh(gm,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.18})));o.position.set(x||0,y||0,0);g.add(o)};
+ if(k===1)ed(new THREE.OctahedronGeometry(1.3));
+ if(k===2){ed(new THREE.BoxGeometry(2.6,.22,1),0,.7);ed(new THREE.BoxGeometry(2.6,.22,1),0,-.7)}
+ if(k===3){ed(new THREE.ConeGeometry(.9,1.5,3),-.9,0);ed(new THREE.ConeGeometry(.9,1.5,3),.9,0)}
+ if(k===4){ed(new THREE.TetrahedronGeometry(1.5));const sp=new THREE.Mesh(new THREE.SphereGeometry(.16,12,12),new THREE.MeshBasicMaterial({color:0xfbbf24}));g.add(sp)}
+ g.rotation.x=.4;(function tick(){if(!document.body.contains(el)){r.dispose();return}requestAnimationFrame(tick);g.rotation.y+=.02;r.render(sc,cam)})()}
+/* ===== Guide, reassurance, results ===== */
+CHAPTERS[3].guide={total:150,levels:{'التذكر':24,'الفهم':22,'التطبيق':50,'التحليل':30,'التقويم':16,'الإبداع':8},diff:{'سهل':31,'متوسط':78,'صعب':41},sec:{'اختيار من متعدد':50,'صواب وخطأ':50,'أكمل الفراغ':15,'مقالية':35}};
+const MSG='<div class="glow-msg">✨ منصة متجددة باستمرار: يجري العمل على إضافة المزيد من الأسئلة المتنوعة لكل فصل لتغطي جميع أفكار الكتاب المدرسي بدقة، لتكون مرجعك الشامل والأمثل للمذاكرة والاستعداد للاختبارات النهائية.</div>';
+function guideHTML(c,home){const g=c.guide,nl=c.lessons.length,have=c.lessons.reduce((a,l)=>a+l.items.length,0);
+ const h=`<details class="card guide" open><summary>دليل ومنهجية الفصل${home?' — الفصل الرابع: '+c.ar:''}</summary>`;
+ if(!g)return h+`<p>يضم هذا الفصل <bdi class="ltr">${nl}</bdi> دروس. يظهر هنا توزيع مستويات التفكير ودرجات الصعوبة فور إضافة أسئلته.</p></details>`;
+ const bars=(o,cols)=>Object.keys(o).map(k=>`<div class="gr"><span>${k}</span><i style="width:${Math.max(4,o[k]/g.total*160)}%;background:${cols[k]||'#22d3ee'}"></i><bdi class="ltr">${o[k]}</bdi></div>`).join('');
+ return h+`<p>يضم الفصل <bdi class="ltr">${nl}</bdi> دروس و<bdi class="ltr">${g.total}</bdi> سؤالاً في أربعة أقسام. تبدأ بأسئلة التذكر والفهم السهلة، ثم التطبيق والتحليل المتوسط، وتنتهي بالتقويم والإبداع الأصعب. المتاح الآن في المنصة <bdi class="ltr">${have}</bdi> سؤالاً، ويُستكمل الباقي تباعاً.</p><div class="gc"><div><b>مستويات التفكير</b>${bars(g.levels,LV)}</div><div><b>درجة الصعوبة</b>${bars(g.diff,DF)}<b>أقسام الأسئلة</b>${bars(g.sec,{})}</div></div></details>`}
+function checkDone(c,li){const L=c.lessons[li],k=c.n+':'+L.id;if(!L.items.length||S.shown[k]||!L.items.every(i=>S.fin[c.n+':'+i.id]))return;S.shown[k]=true;
+ const chap=c.lessons.filter(l=>l.items.length).every(l=>l.items.every(i=>S.fin[c.n+':'+i.id]));showResult(c,li,chap)}
+function showResult(c,li,chap){const ls=chap?c.lessons.filter(l=>l.items.length):[c.lessons[li]],its=ls.flatMap(l=>l.items),n=its.length,ok=its.filter(i=>S.first[c.n+':'+i.id]).length,pc=Math.round(ok/n*100);
+ const lv=pc>=90?['متقن','🏆']:pc>=70?['ممتاز','🌟']:['يحتاج مراجعة','📘'],next=!chap&&c.lessons[li+1];
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="res"><div class="tr">${lv[1]}</div><h2>${chap?'نتيجة الفصل: '+c.ar:'نتيجة الدرس: '+T(ls[0].ar)}</h2><div class="big"><bdi class="ltr">${ok} / ${n}</bdi></div><div class="pc"><bdi class="ltr">${pc}%</bdi> · ${lv[0]}</div><div class="rb"><div style="width:${pc}%"></div></div><p>الإجابات الصحيحة من المحاولة الأولى: <bdi class="ltr">${ok}</bdi> · الخاطئة: <bdi class="ltr">${n-ok}</bdi></p><div class="rt"><button class="btn" id="rr">إعادة الاختبار</button><button class="btn gold" id="rn">${next?'الدرس التالي':chap?'العودة للرئيسية':'إغلاق'}</button></div></div>`;
+ document.body.appendChild(m);sfx.fin();
+ for(let i=0;i<36;i++){const f=document.createElement('i');f.className='cf';f.style.left=Math.random()*100+'vw';f.style.background=['#22d3ee','#fbbf24','#c084fc','#34d399'][i%4];f.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),3500)}
+ m.querySelector('#rr').onclick=()=>{ls.forEach(l=>delete S.shown[c.n+':'+l.id]);its.forEach(i=>{delete S.first[c.n+':'+i.id];delete S.fin[c.n+':'+i.id]});m.remove();draw();scrollTo(0,0)};
+ m.querySelector('#rn').onclick=()=>{m.remove();if(next){S.l=li+1;S.tab='mcq';S.real=false}else if(chap)S.ch=null;draw();scrollTo(0,0)}}
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card,.chc,.stat');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')}});
+/* ===== Chapter 3 data (from the Chapter 3 worksheet) ===== */
+registerFigures({
+ c3_ext:{pts:{A:[-3,-1.5],B:[2.5,-1.5],C:[.5,2.3],E:[1.9,3.8]},faces:[['A','B','C']],tags:[['35°',-2.1,-1],['70°',1.7,-1]],segs:[['A','B'],['B','C'],['A','C'],['C','E','∠1 = ?',1,'∠1 = 105°']]},
+ c3_iso1:{pts:{A:[0,3],B:[-2.4,-1.5],C:[2.4,-1.5]},faces:[['A','B','C']],tags:[['68°',-1.4,-1],['68°',1.4,-1],['?',0,2]],segs:[['A','B','AB'],['A','C','AC'],['B','C']]},
+ c3_iso2:{pts:{A:[0,3],B:[-2.4,-1.5],C:[2.4,-1.5]},faces:[['A','B','C']],tags:[['40°',0,2],['?',1.4,-1]],segs:[['A','B','AB'],['A','C','AC'],['B','C']]},
+ c3_coord:{pts:{A:[-1.5,-2],B:[1.5,-2],C:[1.5,2]},faces:[['A','B','C']],segs:[['A','B','3'],['B','C','4'],['A','C','AC = ?',1,'AC = 5']]}
+});
+const Q=(id,ty,lv,df,q,o,a,w,st,law,steps,f)=>({id,ty,lv,df,q,o,a,w,st,law,steps,f});
+const L3=CHAPTERS[2].lessons;
+L3[0].items.push(
+ Q('A1','mcq','التذكر','سهل','المثلث الذي فيه زاوية قياسها أكبر من {{90°}} يسمى مثلثاً:',['منفرج الزاوية','حاد الزوايا','قائم الزاوية','متطابق الزوايا'],0,'المثلث المنفرج الزاوية فيه زاوية قياسها أكبر من {{90°}} وأقل من {{180°}}.','استبعاد الخيارات','تصنيف المثلثات بحسب الزوايا: حاد (كل زواياه أقل من {{90°}})، قائم (فيه زاوية {{90°}})، منفرج (فيه زاوية أكبر من {{90°}}).',['السؤال يذكر زاوية أكبر من {{90°}}.','الحاد كل زواياه أقل من {{90°}} ← مستبعد.','القائم فيه زاوية تساوي {{90°}} تماماً ← مستبعد.','الجواب: منفرج الزاوية.']),
+ Q('A4','mcq','التطبيق','متوسط','مثلث أطوال أضلاعه {{10 cm}} و {{7 cm}} و {{7 cm}} يصنف وفقاً لأضلاعه مثلثاً:',['متطابق الأضلاع','متطابق الضلعين','مختلف الأضلاع','قائم الزاوية'],1,'فيه ضلعان متطابقان طول كل منهما {{7 cm}}، فهو متطابق الضلعين.','استبعاد الخيارات','تصنيف بحسب الأضلاع: متطابق الأضلاع (ثلاثة متساوية)، متطابق الضلعين (ضلعان على الأقل)، مختلف الأضلاع (لا يوجد متساويان).',['قارن الأطوال: {{10}} و {{7}} و {{7}}.','يوجد ضلعان متساويان ({{7}} و {{7}}) ← ليس مختلف الأضلاع.','الأضلاع الثلاثة ليست كلها متساوية ({{10}} مختلف) ← ليس متطابق الأضلاع.','الجواب: متطابق الضلعين.']),
+ Q('B4','tf','التطبيق','متوسط','مثلث قياسات زواياه {{30°}} و {{60°}} و {{90°}} يصنف حاد الزوايا.',TF,1,'التصويب: يصنف قائم الزاوية؛ لأن إحدى زواياه قائمة.','استبعاد الخيارات','الحاد: كل زواياه أقل من {{90°}}. القائم: فيه زاوية {{90°}}.',['أكبر زاوية هنا {{90°}}.','الحاد يتطلب أن تكون كل الزوايا أقل من {{90°}}، وهذا لا يتحقق.','المثلث قائم الزاوية، إذن العبارة خطأ.']));
+L3[1].items.push(
+ Q('A9','mcq','التطبيق','سهل','في المثلث {{ABC}}، إذا كان {{m∠A = 48°}} و {{m∠B = 77°}}، فإن {{m∠C}} يساوي:',['{{125°}}','{{45°}}','{{55°}}','{{65°}}'],2,'{{m∠C = 180° − (48° + 77°) = 55°}}.','التعويض المباشر','نظرية مجموع زوايا المثلث: {{m∠A + m∠B + m∠C = 180°}}.',['اجمع الزاويتين المعلومتين: {{48 + 77 = 125}}.','اطرح من {{180}}: {{180 − 125 = 55}}.','تحقق: {{48 + 77 + 55 = 180}} ✓.']),
+ Q('A11','mcq','التطبيق','متوسط','في الشكل، إذا كان {{m∠A = 35°}} و {{m∠B = 70°}}، فإن {{m∠1}} يساوي:',['{{105°}}','{{75°}}','{{35°}}','{{145°}}'],0,'{{m∠1 = m∠A + m∠B = 35° + 70° = 105°}}.','الاختصار الجبري','نظرية الزاوية الخارجية: قياس الزاوية الخارجية = مجموع قياسي الزاويتين الداخليتين البعيدتين.',['الزاويتان البعيدتان عن الزاوية الخارجية {{∠1}} هما {{∠A}} و {{∠B}}.','اجمع: {{35 + 70 = 105}}.','تحقق: الزاوية الداخلية المجاورة {{180 − 105 = 75}}، و {{35 + 70 + 75 = 180}} ✓.'],'c3_ext'),
+ Q('B12','tf','الفهم','متوسط','يمكن أن يحتوي المثلث على زاويتين قائمتين.',TF,1,'التصويب: لا يمكن؛ لأن مجموع قياسيهما {{180°}} فلا يبقى للزاوية الثالثة شيء.','التفكير العكسي','مجموع زوايا المثلث {{180°}}.',['افترض زاويتين قائمتين: {{90 + 90 = 180}}.','لا يبقى شيء للزاوية الثالثة، وهذا مستحيل.','إذن العبارة خطأ.']));
+L3[2].items.push(
+ Q('A19','mcq','التطبيق','متوسط','إذا كان {{m∠A = 40°}}، و {{△ABC ≅ △DEF}}، و {{m∠E = 75°}}، فإن {{m∠F}} يساوي:',['{{75°}}','{{40°}}','{{65°}}','{{115°}}'],2,'{{∠D ≅ ∠A}} فقياسها {{40°}}، و {{m∠E = 75°}}، إذن {{m∠F = 180° − 115° = 65°}}.','التعويض المباشر','العناصر المتناظرة في المثلثين المتطابقين متطابقة، ومجموع زوايا المثلث {{180°}}.',['من ترتيب الرؤوس {{A ↔ D}} فإن {{m∠D = 40°}}.','في {{△DEF}} الزاويتان المعلومتان {{40°}} و {{75°}}، مجموعهما {{40 + 75 = 115}}.','اطرح من {{180}}: {{180 − 115 = 65}}.']),
+ Q('A20','mcq','التحليل','متوسط','إذا كان {{DF = 2x + 6}} و {{AB = 3x − 1}} و {{△ABC ≅ △DFE}}، فإن {{AB}} يساوي:',['{{7}}','{{13}}','{{20}}','{{21}}'],2,'{{AB ↔ DF}}: {{3x − 1 = 2x + 6}} ومنه {{x = 7}} و {{AB = 3(7) − 1 = 20}}.','الاختصار الجبري','الأضلاع المتناظرة في المثلثين المتطابقين متساوية، وترتيب الرؤوس يحدد التناظر.',['من {{ABC ≅ DFE}}: {{A ↔ D}} و {{B ↔ F}}، فالضلع {{AB}} يناظر {{DF}}.','ساوِ: {{3x − 1 = 2x + 6}}.','اطرح {{2x}} من الطرفين: {{x − 1 = 6}}.','أضف {{1}}: {{x = 7}}.','عوّض: {{3 × 7 = 21}} ثم {{21 − 1 = 20}}.']));
+L3[3].items.push(
+ Q('A23','mcq','التذكر','سهل','مسلمة {{SSS}} تعني أن المثلثين يتطابقان إذا تطابقت:',['زواياهما الثلاث المتناظرة','ضلعان وزاوية غير محصورة بينهما','أضلاعهما الثلاثة المتناظرة','زاويتان وضلع'],2,'مسلمة {{SSS}}: إذا طابقت الأضلاع الثلاثة لمثلث نظائرها في مثلث آخر فإن المثلثين متطابقان.','استبعاد الخيارات','مسلمة {{SSS}}: ثلاثة أضلاع (Side, Side, Side).',['كل حرف {{S}} يمثل ضلعاً (Side).','ثلاثة حروف {{S}} تعني ثلاثة أضلاع.','الجواب: أضلاعهما الثلاثة المتناظرة.']),
+ Q('B24','tf','التذكر','سهل','تتطلب مسلمة {{SAS}} تطابق ضلعين وزاوية غير محصورة بينهما.',TF,1,'التصويب: تتطلب تطابق ضلعين والزاوية المحصورة بينهما.','استبعاد الخيارات','مسلمة {{SAS}}: ضلع، زاوية، ضلع، والزاوية بينهما.',['الحرف {{A}} في الوسط يعني أن الزاوية بين الضلعين.','العبارة تقول «غير محصورة»، وهذا عكس {{SAS}}.','إذن العبارة خطأ.']));
+L3[4].items.push(
+ Q('A33','mcq','الفهم','متوسط','أي مما يأتي ليس طريقة لإثبات تطابق مثلثين؟',['{{AAS}}','{{ASA}}','{{SSS}}','{{AAA}}'],3,'تطابق الزوايا الثلاث ({{AAA}}) لا يكفي؛ فقد يكون المثلثان متشابهين بأحجام مختلفة.','استبعاد الخيارات','طرق إثبات التطابق: {{SSS, SAS, ASA, AAS}}. أما {{AAA}} فلا تثبت التطابق.',['{{AAS}} و {{ASA}} و {{SSS}} كلها طرق صحيحة.','{{AAA}} تعطي مثلثين بالشكل نفسه لكن قد يختلف حجمهما.','الجواب: {{AAA}}.']),
+ Q('B30','tf','الفهم','متوسط','تطابق الزوايا الثلاث المتناظرة في مثلثين يكفي لإثبات تطابقهما.',TF,1,'التصويب: لا يكفي؛ فقد تتطابق الزوايا وتختلف أطوال الأضلاع.','التعويض المباشر','{{AAA}} لا تثبت التطابق.',['خذ مثلثاً قائماً أضلاعه {{3, 4, 5}} وآخر أضلاعه {{6, 8, 10}}.','زواياهما متطابقة لكن حجميهما مختلفان.','إذن العبارة خطأ.']));
+L3[5].items.push(
+ Q('A39','mcq','التطبيق','متوسط','في الشكل، إذا كان {{AB ≅ AC}} و {{m∠B = 68°}}، فإن {{m∠A}} يساوي:',['{{44°}}','{{68°}}','{{112°}}','{{56°}}'],0,'{{∠B ≅ ∠C}} فقياس كل منهما {{68°}}، إذن {{m∠A = 180° − 136° = 44°}}.','التعويض المباشر','نظرية المثلث المتطابق الضلعين: زاويتا القاعدة متطابقتان، ومجموع زوايا المثلث {{180°}}.',['{{AB ≅ AC}} إذن {{∠B ≅ ∠C}} فتكون {{m∠C = 68°}}.','اجمع زاويتي القاعدة: {{68 + 68 = 136}}.','اطرح من {{180}}: {{180 − 136 = 44}}.'],'c3_iso1'),
+ Q('A40','mcq','التطبيق','متوسط','في الشكل، إذا كان {{AB ≅ AC}} و {{m∠A = 40°}}، فإن {{m∠C}} يساوي:',['{{40°}}','{{140°}}','{{50°}}','{{70°}}'],3,'{{m∠C = (180° − 40°) ÷ 2 = 70°}}.','الاختصار الجبري','زاويتا القاعدة متطابقتان، ومجموع زوايا المثلث {{180°}}.',['اطرح زاوية الرأس من {{180}}: {{180 − 40 = 140}}.','هذا المجموع موزع بالتساوي على زاويتي القاعدة، فاقسم على {{2}}: {{140 ÷ 2 = 70}}.','تحقق: {{40 + 70 + 70 = 180}} ✓.'],'c3_iso2'),
+ Q('A41','mcq','التذكر','سهل','قياس كل زاوية في المثلث المتطابق الأضلاع يساوي:',['{{45°}}','{{60°}}','{{90°}}','{{30°}}'],1,'المثلث المتطابق الأضلاع متطابق الزوايا: {{180° ÷ 3 = 60°}}.','التعويض المباشر','المثلث المتطابق الأضلاع متطابق الزوايا، ومجموع زواياه {{180°}}.',['الزوايا الثلاث متساوية.','اقسم المجموع على {{3}}: {{180 ÷ 3 = 60}}.']),
+ Q('B43','tf','التقويم','صعب','يمكن أن تكون زاوية القاعدة في المثلث المتطابق الضلعين منفرجة.',TF,1,'التصويب: زاويتا القاعدة حادتان دائماً؛ لأنهما متطابقتان ومجموعهما أقل من {{180°}}.','التفكير العكسي','زاويتا القاعدة متطابقتان، ومجموع زوايا المثلث {{180°}}.',['افترض أن زاوية القاعدة منفرجة، أي أكبر من {{90°}}.','الزاويتان متطابقتان، فمجموعهما أكبر من {{90 + 90 = 180}}.','هذا يخالف أن مجموع الزوايا الثلاث {{180°}}، إذن العبارة خطأ.']));
+L3[6].items.push(
+ Q('A47','mcq','التطبيق','متوسط','طول الضلع {{AC}} في الشكل، حيث {{A(0, 0)}} و {{C(3, 4)}}، يساوي:',['{{7}}','{{4}}','{{5}}','{{25}}'],2,'{{AC = √(3² + 4²) = √25 = 5}}.','التعويض المباشر','صيغة المسافة: {{d = √((x₂ − x₁)² + (y₂ − y₁)²)}}.',['فرق السينات: {{3 − 0 = 3}}، وفرق الصادات: {{4 − 0 = 4}}.','المربعان: {{3² = 9}} و {{4² = 16}}.','اجمع: {{9 + 16 = 25}}.','الجذر التربيعي: {{√25 = 5}}.'],'c3_coord'),
+ Q('A48','mcq','التطبيق','متوسط','إحداثيا نقطة منتصف القطعة الواصلة بين {{(0, 0)}} و {{(2a, 2b)}} هما:',['{{(2a, b)}}','{{(a/2, b/2)}}','{{(2a, 2b)}}','{{(a, b)}}'],3,'نقطة المنتصف {{((0 + 2a)/2, (0 + 2b)/2) = (a, b)}}.','التعويض المباشر','قانون نقطة المنتصف: {{((x₁ + x₂)/2, (y₁ + y₂)/2)}}.',['اجمع السينين: {{0 + 2a = 2a}}، ثم اقسم على {{2}}: {{a}}.','اجمع الصادين: {{0 + 2b = 2b}}، ثم اقسم على {{2}}: {{b}}.','المنتصف: {{(a, b)}}.']),
+ Q('B45','tf','الفهم','متوسط','عند وضع مثلث في المستوى الإحداثي لبرهان إحداثي، يفضّل رسمه بعيداً عن المحورين.',TF,1,'التصويب: يفضّل جعل أحد رؤوسه عند نقطة الأصل وأحد أضلاعه على أحد المحورين.','استبعاد الخيارات','يسهل البرهان الإحداثي بوضع رأس عند {{(0, 0)}} وضلع على محور.',['وجود رأس عند نقطة الأصل يجعل أحد الإحداثيات صفراً.','هذا يبسط الجمع والطرح في الحسابات.','العبارة تعكس ذلك، إذن خطأ.']));
+CHAPTERS[2].status='live';
+CHAPTERS[2].guide={total:150,levels:{'التذكر':28,'الفهم':18,'التطبيق':50,'التحليل':31,'التقويم':15,'الإبداع':8},diff:{'سهل':33,'متوسط':78,'صعب':39},sec:{'اختيار من متعدد':50,'صواب وخطأ':50,'أكمل الفراغ':15,'مقالية':35}};
+/* ===== Math Arcade: independent game bank (separate from lesson questions) =====
+ Add your own game questions with registerGameQuestions(chapterNumber, [{q:'نص السؤال {{رموز}}', o:['خيار 1','خيار 2','خيار 3'], a:indexOfCorrect}], replaceSamples=true) */
+const GAMEBANK={ch1:[],ch3:[],
+ ch2:[{q:'مستقيمان متوازيان يقطعهما قاطع، {{m∠1 = 70°}}. قياس الزاوية المتناظرة لها:',o:['70°','110°','20°'],a:0},
+  {q:'{{m∠3 = 115°}} و {{∠5}} متبادلة داخلياً معها (متوازيان). {{m∠5}} =',o:['65°','115°','75°'],a:1},
+  {q:'زاويتان متجاورتان على مستقيم، {{m∠1 = 65°}}. {{m∠2}} =',o:['25°','115°','65°'],a:1},
+  {q:'داخليتان على جهة واحدة من القاطع (متوازيان)، إحداهما {{100°}}. الأخرى =',o:['100°','80°','90°'],a:1},
+  {q:'{{m∠A = 48°}} متناظرة مع {{∠B}} (متوازيان). {{m∠B}} =',o:['132°','48°','42°'],a:1},
+  {q:'زاويتان متقابلتان بالرأس، إحداهما {{35°}}. الأخرى =',o:['145°','55°','35°'],a:2},
+  {q:'متبادلتان خارجياً (متوازيان)، إحداهما {{125°}}. الأخرى =',o:['55°','125°','65°'],a:1},
+  {q:'قياس الزاوية بين مستقيمين متعامدين:',o:['45°','90°','180°'],a:1}],
+ ch4:[{q:'أي الأطوال تكوّن مثلثاً؟',o:['3, 4, 8','5, 7, 10','2, 6, 8'],a:1},
+  {q:'ضلعان في مثلث {{11 cm}} و {{6 cm}}. الضلع الثالث يمكن أن يكون:',o:['4','8','18'],a:1},
+  {q:'طولا ضلعين {{9}} و {{4}}. أصغر عدد طبيعي للضلع الثالث:',o:['5','6','4'],a:1},
+  {q:'في المثلث، أكبر زاوية تقابل:',o:['أقصر ضلع','أطول ضلع','أي ضلع'],a:1},
+  {q:'ضلعان {{7}} و {{12}}. أكبر عدد طبيعي للضلع الثالث:',o:['18','19','5'],a:0},
+  {q:'{{PR = 6}} و {{PQ = 8}} و {{QR = 11}}. أكبر زاوية:',o:['∠Q','∠R','∠P'],a:2},
+  {q:'الأطوال التي لا تكوّن مثلثاً:',o:['6, 8, 10','4, 9, 13','5, 5, 9'],a:1},
+  {q:'الزاوية الخارجية للمثلث تساوي:',o:['مجموع الداخليتين البعيدتين','الفرق بينهما','المجاورة لها'],a:0}]};
+function registerGameQuestions(ch,arr,replace){const k='ch'+ch;GAMEBANK[k]=replace?arr.slice():GAMEBANK[k].concat(arr)}
+const GAMES={1:{ar:'متاهة المنطق والليزر',en:'Logic Gate Runner',c:'الفصل الأول: التبرير والبرهان',d:'جري مستقبلي لاختيار بوابات الصواب والخطأ والتبرير المنطقي الصحيح.',on:0},
+ 2:{ar:'عدّاء المسارات المتوازية',en:'Subway Parallel Surfer',c:'الفصل الثاني: التوازي والتعامد',d:'اركض فوق ثلاثة مسارات متوازية، واقفز وبدّل إلى المسار الذي يحمل قياس الزاوية الصحيح.',on:1},
+ 3:{ar:'جسر التطابق السريع',en:'Bridge Fit 3D',c:'الفصل الثالث: المثلثات المتطابقة',d:'اركض فوق جسر به فجوات مثلثة، واختر القطعة المطابقة قبل السقوط.',on:0},
+ 4:{ar:'توازن الطيران والمتباينات',en:'Triangle Sky Glider',c:'الفصل الرابع: العلاقات في المثلث',d:'حلّق بطائرتك واختر الإجابة التي تحقق متباينة المثلث للحفاظ على التوازن.',on:0}};
+const HS={};
+function hs(k,v){try{if(v!==undefined)localStorage.setItem('md3d_hs_'+k,v);else return +localStorage.getItem('md3d_hs_'+k)||0}catch(e){if(v!==undefined)HS[k]=v;else return HS[k]||0}}
+function lab(t){const cv=document.createElement('canvas');cv.width=512;cv.height=160;const x=cv.getContext('2d');x.fillStyle='rgba(30,20,110,.88)';x.fillRect(0,0,512,160);x.strokeStyle='#22d3ee';x.lineWidth=8;x.strokeRect(4,4,504,152);let f=64;do{x.font='bold '+f+'px Arial';f-=4}while(x.measureText(t).width>470&&f>16);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,256,82);return new THREE.CanvasTexture(cv)}
+function run(k,root){
+ const sky=k===4,W=root.clientWidth||360,H=root.clientHeight||460,LX=2.6,$$=q=>root.querySelector(q);
+ const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';root.prepend(r.domElement);
+ const bg=sky?0x1b3a8a:0x0a0830,sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,W/H,.1,200);cam.position.set(0,3.4,7);cam.lookAt(0,1,-8);sc.background=new THREE.Color(bg);sc.fog=new THREE.Fog(bg,25,95);
+ sc.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xfff0c0,.9);dl.position.set(3,8,4);sc.add(dl);
+ const gm=(c,o)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35,transparent:true,opacity:o||.9});
+ const decor=[];
+ if(sky){for(let i=0;i<16;i++){const c=new THREE.Mesh(new THREE.SphereGeometry(1+Math.random()*1.4,12,12),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.55}));c.scale.y=.5;c.position.set((Math.random()-.5)*28,-1+Math.random()*7,-Math.random()*120);if(Math.abs(c.position.x)<5)c.position.x+=Math.sign(c.position.x||1)*6;sc.add(c);decor.push(c)}}
+ else{const gr=new THREE.Mesh(new THREE.PlaneGeometry(40,300),new THREE.MeshStandardMaterial({color:0x14104a}));gr.rotation.x=-Math.PI/2;gr.position.z=-100;sc.add(gr);
+  [-3.9,-1.3,1.3,3.9].forEach(x=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.1,.05,300),gm(0x22d3ee));l.position.set(x,.03,-100);sc.add(l)});
+  for(let i=0;i<14;i++){const h=2+Math.random()*6,b=new THREE.Mesh(new THREE.BoxGeometry(1.6,h,1.6),gm(i%2?0x8b5cf6:0xfbbf24,.55));b.position.set((i%2?1:-1)*(8+Math.random()*3),h/2,-i*9);sc.add(b);decor.push(b)}}
+ const P=new THREE.Group();
+ if(sky){const co=new THREE.Mesh(new THREE.ConeGeometry(.35,1.5,4),gm(0x22d3ee,1));co.rotation.x=-Math.PI/2;const wg=new THREE.Mesh(new THREE.BoxGeometry(2.4,.06,.8),gm(0xfbbf24,1));wg.position.z=.3;P.add(co,wg)}
+ else P.add(new THREE.Mesh(new THREE.SphereGeometry(.55,20,20),gm(0xfbbf24,1)));
+ sc.add(P);
+ const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const bank=GAMEBANK['ch'+k];let st={},items=[],gate=null;
+ const ov=h=>{$$('#gov').innerHTML=h};
+ const hud=()=>{$$('#gs').textContent=st.score;$$('#gh').textContent='❤️'.repeat(st.hearts)+'🖤'.repeat(3-st.hearts);$$('#gb').textContent=Math.max(hs(k),st.score)};
+ function reset(){items.forEach(i=>sc.remove(i.m));items=[];if(gate)sc.remove(gate.g);gate=null;st={lane:1,vy:0,v:16,score:0,hearts:3,wait:1.2,sp:0,t:0,qi:0,order:shuf(bank.length),shake:0,run:true,last:performance.now()};P.position.set(0,sky?1.4:.55,0);hud();$$('#gq').textContent='استعد…'}
+ function intro(){ov(`<h2>${GAMES[k].ar}</h2><p>${sky?'اختر الحلقة التي تحمل الإجابة الصحيحة لتحافظ على توازن الطائرة.':'اختر المسار الذي يحمل الإجابة الصحيحة، واقفز فوق الحواجز الحمراء، واجمع العملات.'}</p><div><button class="btn gold" id="go">ابدأ اللعب</button></div>`);$$('#go').onclick=()=>{ov('');reset()}}
+ function mkGate(q){const g=new THREE.Group(),f=[];for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.8),new THREE.MeshBasicMaterial({map:lab(q.o[i]),transparent:true}));m.position.set((i-1)*LX,sky?2.8:1.9,0);g.add(m);
+   const p=sky?new THREE.Mesh(new THREE.TorusGeometry(1.1,.09,10,40),gm(0x22d3ee)):new THREE.Mesh(new THREE.BoxGeometry(2.3,.08,2.6),gm(0x8b5cf6));p.position.set((i-1)*LX,sky?1.4:.05,0);g.add(p);f.push(p)}
+  if(!sky){const br=new THREE.Mesh(new THREE.BoxGeometry(9,.3,.5),gm(0xfbbf24));br.position.set(0,3.2,0);g.add(br)}
+  g.position.z=-85;sc.add(g);return{g,q,f,done:false}}
+ function hurt(){st.hearts--;st.shake=.5;hud();sfx.err();if(st.hearts<=0)over()}
+ function over(){st.run=false;const hi=hs(k),nh=st.score>hi;if(nh)hs(k,st.score);hud();nh?sfx.fin():sfx.err();ov(`<h2>انتهت اللعبة</h2><div class="big"><bdi class="ltr">${st.score}</bdi></div><p>${nh?'🏆 رقم قياسي جديد!':'أفضل نتيجة: <bdi class="ltr">'+hi+'</bdi>'}</p><div><button class="btn gold" id="again">إعادة اللعب</button></div>`);$$('#again').onclick=()=>{ov('');reset()}}
+ function resolve(G,ok){G.f.forEach((p,i)=>{const c=i===G.q.a?0x10b981:(i===st.lane?0xef4444:0x444466);p.material.color.set(c);p.material.emissive.set(c)});
+  if(ok){st.score+=10;st.v=Math.min(30,st.v+.8);sfx.win();$$('#gq').innerHTML='✅ إجابة صحيحة! +10'}else{$$('#gq').innerHTML='❌ الصحيح: <bdi class="ltr">'+G.q.o[G.q.a]+'</bdi>';hurt()}hud()}
+ function step(dt){const v=st.v;st.t+=dt;const tx=(st.lane-1)*LX;P.position.x+=(tx-P.position.x)*Math.min(1,dt*12);
+  if(sky){P.rotation.z=(P.position.x-tx)*.3;P.position.y=1.4+Math.sin(st.t*3)*.12}else{P.rotation.x-=dt*v*.8;st.vy-=26*dt;P.position.y+=st.vy*dt;if(P.position.y<.55){P.position.y=.55;st.vy=0}}
+  decor.forEach(d=>{d.position.z+=v*dt;if(d.position.z>10)d.position.z-=130});
+  if(!gate){st.wait-=dt;if(st.wait<=0&&bank.length){if(st.qi>=st.order.length){st.order=shuf(bank.length);st.qi=0}const q=bank[st.order[st.qi++]];gate=mkGate(q);$$('#gq').innerHTML=T(q.q)}
+   st.sp-=dt;if(st.sp<=0){st.sp=.6;const ln=Math.random()*3|0,ob=!sky&&Math.random()<.3,m=ob?new THREE.Mesh(new THREE.BoxGeometry(1.7,.7,.6),gm(0xef4444)):new THREE.Mesh(new THREE.TorusGeometry(.35,.1,8,16),gm(0xfbbf24,1));m.position.set((ln-1)*LX,ob?.35:1,-85);if(!ob&&sky)m.position.y=1.4;sc.add(m);items.push({m,ob,ln})}}
+  else{gate.g.position.z+=v*dt;if(!gate.done&&gate.g.position.z>=0){gate.done=true;resolve(gate,st.lane===gate.q.a)}if(gate.g.position.z>9){sc.remove(gate.g);gate=null;st.wait=2}}
+  for(let i=items.length-1;i>=0;i--){const it=items[i],m=it.m;m.position.z+=v*dt;if(!it.ob)m.rotation.y+=.1;
+   if(m.position.z>-.6&&m.position.z<.7&&it.ln===st.lane){if(it.ob){if(P.position.y<1){hurt();sc.remove(m);items.splice(i,1);continue}}else{st.score++;sfx.coin();hud();sc.remove(m);items.splice(i,1);continue}}
+   if(m.position.z>9){sc.remove(m);items.splice(i,1)}}
+  if(st.shake>0){cam.position.x=(Math.random()-.5)*st.shake;st.shake-=dt}else cam.position.x=0}
+ const mv=d=>{if(st.run)st.lane=Math.max(0,Math.min(2,st.lane+d))},jp=()=>{if(!sky&&st.run&&P.position.y<=.56)st.vy=9};
+ const kd=e=>{const c=e.key;if(c==='ArrowLeft'||c==='a')mv(-1);else if(c==='ArrowRight'||c==='d')mv(1);else if(c==='ArrowUp'||c===' '||c==='w'){jp();e.preventDefault()}};
+ addEventListener('keydown',kd);$$('#bl').onclick=()=>mv(-1);$$('#br').onclick=()=>mv(1);const bj=$$('#bj');if(bj)bj.onclick=jp;
+ let tx0=0,ty0=0;r.domElement.addEventListener('pointerdown',e=>{tx0=e.clientX;ty0=e.clientY});r.domElement.addEventListener('pointerup',e=>{const dx=e.clientX-tx0,dy=e.clientY-ty0;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))mv(dx>0?1:-1);else if(dy<-30)jp()});
+ st={run:false,score:0,hearts:3,last:performance.now()};intro();
+ (function tick(){if(!document.body.contains(root)){removeEventListener('keydown',kd);r.dispose();return}requestAnimationFrame(tick);const n=performance.now(),dt=Math.min(.05,(n-st.last)/1000);st.last=n;if(st.run)step(dt);r.render(sc,cam)})()}
+/* ===== Arcade lobby (neon portals) + Subway Parallel Surfer (full quality) ===== */
+function arcade(){const a=$('#app'),PV={1:'<div class="pv pv1"></div>',2:'<div class="pv pv2"><i class="rl"></i><i class="bb"></i></div>',3:'<div class="pv pv3"><i class="bb"></i><i class="tri t1"></i><i class="tri t2"></i><i class="tri t3"></i></div>',4:'<div class="pv pv4"><i class="isl i1"></i><i class="isl i2"></i><i class="pl"></i></div>'};
+ a.innerHTML='<div class="neon"><h2>صالة الألعاب التفاعلية 3D 🎮 <span class="ltr">(Math Arcade)</span></h2><p class="sub">أربع بوابات لأربعة فصول، وبنك أسئلة الألعاب مستقل عن أسئلة التدريب.</p><div class="grid">'+Object.keys(GAMES).map(k=>{const g=GAMES[k];return `<div class="chc gate ${g.on?'live':'soon'}" ${g.on?`onclick="startGame(${k})"`:''}>${PV[k]}<span class="pill ${g.on?'on':'wait'}">${g.on?'العب الآن':'قريباً - جاري التطوير'}</span><h3>${g.ar}</h3><small class="ltr">${g.en}</small><p style="margin:4px 0">${g.c}</p><small>${g.d}</small><br><small>أسئلة اللعبة: <bdi class="ltr">${GAMEBANK['ch'+k].length}</bdi>${g.on?` · أفضل نتيجة: <bdi class="ltr">${hs(k)}</bdi>`:''}</small></div>`}).join('')+'</div></div>'}
+function startGame(k){if(k!==2)return;const g=GAMES[k],a=$('#app');
+ a.innerHTML=`<button class="btn" onclick="arcade()">← صالة الألعاب</button><h2>${g.ar} <span class="ltr">${g.en}</span></h2><div class="gm" id="gm"><div class="hud"><span>النقاط: <bdi class="ltr" id="gs">0</bdi></span><span id="gh">❤️❤️❤️</span><span>الأفضل: <bdi class="ltr" id="gb">${hs(k)}</bdi></span></div><div class="gq" id="gq">استعد…</div><div class="gov" id="gov"></div><div class="gc"><button id="bl">◀</button><button id="bj">⤒</button><button id="br">▶</button></div></div><p class="sub">التحكم: ◀ ▶ للتبديل بين المسارات، ⤒ أو السحب للأعلى للقفز فوق الحواجز الصغيرة. اختر المسار الذي يحمل قياس الزاوية الصحيح لتحطّم الحاجز.</p>`;
+ runSurfer($('#gm'))}
+function bridgeTex(l){const cv=document.createElement('canvas');cv.width=640;cv.height=340;const x=cv.getContext('2d');x.fillStyle='rgba(20,10,80,.88)';x.fillRect(0,0,640,340);x.strokeStyle='#22d3ee';x.lineWidth=6;x.strokeRect(3,3,634,334);x.shadowColor='#22d3ee';x.shadowBlur=14;[120,240].forEach(y=>{x.beginPath();x.moveTo(40,y);x.lineTo(600,y);x.stroke()});x.strokeStyle='#fbbf24';x.shadowColor='#fbbf24';x.beginPath();x.moveTo(230,40);x.lineTo(410,310);x.stroke();x.lineWidth=9;x.beginPath();x.arc(283,120,36,-.3,1.4);x.stroke();x.shadowBlur=0;x.fillStyle='#fff';x.font='bold 58px Arial';x.textAlign='center';x.fillText(l||'?',500,100);return new THREE.CanvasTexture(cv)}
+function runSurfer(root){
+ const W=root.clientWidth||360,H=root.clientHeight||460,LX=2.6,Q=q=>root.querySelector(q),KEY=2,bank=GAMEBANK.ch2;
+ const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none';root.prepend(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,W/H,.1,220);sc.background=new THREE.Color(0x07041f);sc.fog=new THREE.Fog(0x07041f,30,110);
+ sc.add(new THREE.AmbientLight(0xffffff,.65));const dl=new THREE.DirectionalLight(0xffe9b0,.7);dl.position.set(3,9,5);sc.add(dl);
+ const E=(c,i)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i==null?.6:i,metalness:.3,roughness:.4});
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,320),new THREE.MeshStandardMaterial({color:0x0e0a38}));fl.rotation.x=-Math.PI/2;fl.position.z=-110;sc.add(fl);
+ const mov=[],spd=[];
+ for(let l=0;l<3;l++){const cx=(l-1)*LX;[-.55,.55].forEach(d=>{const rl=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,320),E(0x22d3ee,1));rl.position.set(cx+d,.06,-110);sc.add(rl)});
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(1.9,320),new THREE.MeshBasicMaterial({color:0x6d28d9,transparent:true,opacity:.22}));gl.rotation.x=-Math.PI/2;gl.position.set(cx,.02,-110);sc.add(gl);
+  for(let i=0;i<26;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(1.7,.05,.16),E(0x8b5cf6,.5));sl.position.set(cx,.03,-i*4.5+8);sc.add(sl);mov.push([sl,117])}}
+ for(let i=0;i<14;i++)[-1,1].forEach(sd=>{const h=3+Math.random()*7,b=new THREE.Mesh(new THREE.BoxGeometry(.9,h,.9),E(i%2?0xc026d3:0x22d3ee,.8));b.position.set(sd*(7.5+Math.random()*2),h/2,-i*9);sc.add(b);mov.push([b,126])});
+ for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.03,.03,3),new THREE.MeshBasicMaterial({color:0x9ae6ff,transparent:true,opacity:.5}));m.position.set((Math.random()<.5?-1:1)*(3+Math.random()*8),.3+Math.random()*6,-Math.random()*100);sc.add(m);spd.push(m)}
+ const sp=new Float32Array(900);for(let i=0;i<300;i++){sp[i*3]=(Math.random()-.5)*160;sp[i*3+1]=10+Math.random()*50;sp[i*3+2]=-Math.random()*180}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.5,sizeAttenuation:true})));
+ /* robot */
+ const R=new THREE.Group(),mk=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o},B=THREE.BoxGeometry;
+ R.add(mk(new B(.7,.8,.45),E(0x22d3ee,.45),0,1,0),mk(new B(.55,.45,.45),E(0xe8ecff,.25),0,1.62,0),mk(new B(.4,.14,.05),E(0xfbbf24,1.4),0,1.65,-.24),mk(new THREE.TorusGeometry(.2,.04,8,20),E(0xfbbf24,1.6),0,1.02,.26));
+ const pv=(x,y,gx,gy)=>{const g=new THREE.Group();g.position.set(x,y,0);g.add(mk(new B(gx,gy,gx),E(0x8b5cf6,.7),0,-gy/2,0));R.add(g);return g},LL=pv(-.18,.6,.2,.6),LR=pv(.18,.6,.2,.6),AL=pv(-.48,1.35,.14,.5),AR=pv(.48,1.35,.14,.5);
+ const pl=new THREE.PointLight(0x22d3ee,1.6,14);pl.position.set(0,2.6,2);R.add(pl);sc.add(R);
+ const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,230,120,1)');g.addColorStop(1,'rgba(255,200,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+ const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ let st={run:false,score:0,hearts:3,last:performance.now()},items=[],gate=null,shards=[];
+ const ov=h=>{Q('#gov').innerHTML=h},hud=()=>{Q('#gs').textContent=st.score;Q('#gh').textContent='❤️'.repeat(st.hearts)+'🖤'.repeat(3-st.hearts);Q('#gb').textContent=Math.max(hs(KEY),st.score)};
+ const clr=()=>{items.forEach(i=>sc.remove(i.m));shards.forEach(i=>sc.remove(i.m));items=[];shards=[];if(gate)sc.remove(gate.g);gate=null};
+ function reset(){clr();st={lane:1,vy:0,v:15,score:0,hearts:3,streak:0,wait:1.2,sp:0,t:0,qi:0,order:shuf(bank.length),shake:0,run:true,last:performance.now()};R.position.set(0,0,0);hud();Q('#gq').textContent='استعد…'}
+ function intro(){ov(`<h2>عدّاء المسارات المتوازية</h2><p>اركض على ثلاثة مسارات متوازية. على الجسر زاوية مضيئة، وعلى كل مسار حاجز يحمل رقماً: اذهب إلى المسار الصحيح لتحطم حاجزه وتنال العملات.</p><div><button class="btn gold" id="go">ابدأ اللعب</button></div>`);Q('#go').onclick=()=>{ov('');sfx.win();reset()}}
+ function coin(ln,z,y){const m=new THREE.Mesh(new THREE.TorusGeometry(.32,.09,8,18),E(0xfbbf24,1.3)),h=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,blending:THREE.AdditiveBlending,transparent:true}));h.scale.set(1.6,1.6,1);m.add(h);m.position.set((ln-1)*LX,y||1.1,z);sc.add(m);items.push({m,ob:false,ln})}
+ function mkGate(q){const g=new THREE.Group(),bar=[],mt=q.q.match(/\{\{(.+?)\}\}/);
+  [-5.7,5.7].forEach(x=>g.add(mk(new B(.5,4.4,.5),E(0x8b5cf6,.8),x,2.2,0)));g.add(mk(new B(12,.4,.6),E(0xfbbf24,.9),0,4.4,0));
+  g.add(mk(new THREE.PlaneGeometry(5.6,3),new THREE.MeshBasicMaterial({map:bridgeTex(mt?mt[1]:''),transparent:true}),0,6.3,0));
+  for(let i=0;i<3;i++){const b=mk(new B(2.2,2.1,.3),new THREE.MeshStandardMaterial({color:0xef4444,emissive:0xef4444,emissiveIntensity:.5,transparent:true,opacity:.5}),(i-1)*LX,1.05,0);b.add(mk(new THREE.PlaneGeometry(2.2,.75),new THREE.MeshBasicMaterial({map:lab(q.o[i]),transparent:true}),0,.15,.2));g.add(b);bar.push(b)}
+  g.position.z=-90;sc.add(g);return{g,q,bar,done:false}}
+ function hurt(){st.hearts--;st.streak=0;st.shake=.5;hud();sfx.err();if(st.hearts<=0)over()}
+ function over(){st.run=false;const hi=hs(KEY),nh=st.score>hi;if(nh)hs(KEY,st.score);hud();nh?sfx.fin():sfx.err();ov(`<h2>انتهت اللعبة</h2><div class="big"><bdi class="ltr">${st.score}</bdi></div><p>${nh?'🏆 رقم قياسي جديد!':'أفضل نتيجة: <bdi class="ltr">'+hi+'</bdi>'}</p><div><button class="btn gold" id="again">إعادة اللعب</button></div>`);Q('#again').onclick=()=>{ov('');reset()}}
+ function shatter(b){const w=new THREE.Vector3();b.getWorldPosition(w);b.visible=false;for(let i=0;i<18;i++){const m=mk(new B(.3,.3,.3),E(i%2?0xfbbf24:0x22d3ee,1.2),w.x+(Math.random()-.5)*2,w.y+(Math.random()-.5)*1.6,w.z);sc.add(m);shards.push({m,v:new THREE.Vector3((Math.random()-.5)*8,3+Math.random()*6,(Math.random()-.5)*6),life:1})}}
+ function resolve(G,ok){G.bar.forEach((b,i)=>{if(i===G.q.a&&ok)shatter(b);else if(i===st.lane&&!ok){b.material.color.set(0xff2222);b.material.opacity.valueOf}});
+  if(ok){st.streak++;st.score+=10+Math.min(st.streak,5)*2;st.v=Math.min(30,st.v+.9);sfx.win();for(let j=0;j<6;j++)coin(st.lane,-10-j*3.5);Q('#gq').innerHTML='✅ حطّمت الحاجز! 🔥 <bdi class="ltr">x'+st.streak+'</bdi>'}
+  else{Q('#gq').innerHTML='❌ الصحيح: <bdi class="ltr">'+G.q.o[G.q.a]+'</bdi>';hurt()}hud()}
+ function step(dt){const v=st.v;st.t+=dt;const tx=(st.lane-1)*LX;R.position.x+=(tx-R.position.x)*Math.min(1,dt*13);R.rotation.z=(R.position.x-tx)*.25;
+  st.vy-=32*dt;R.position.y+=st.vy*dt;const air=R.position.y>.02;if(!air){R.position.y=0;st.vy=0}
+  const sw=Math.sin(st.t*v*.9)*(air?.3:.9);LL.rotation.x=sw;LR.rotation.x=-sw;AL.rotation.x=-sw;AR.rotation.x=sw;R.children[0].position.y=1+(air?0:Math.abs(Math.sin(st.t*v*.9))*.06);
+  mov.forEach(a=>{a[0].position.z+=v*dt;if(a[0].position.z>10)a[0].position.z-=a[1]});spd.forEach(m=>{m.position.z+=v*1.7*dt;if(m.position.z>8)m.position.z-=100;m.scale.z=.6+v/20});
+  cam.position.set(R.position.x*.45+(st.shake>0?(Math.random()-.5)*st.shake:0),4.3,7.6);cam.lookAt(R.position.x*.3,1.5,-10);if(st.shake>0)st.shake-=dt;
+  if(!gate){st.wait-=dt;if(st.wait<=0&&bank.length){if(st.qi>=st.order.length){st.order=shuf(bank.length);st.qi=0}const q=bank[st.order[st.qi++]];gate=mkGate(q);Q('#gq').innerHTML=T(q.q)}
+   st.sp-=dt;if(st.sp<=0){st.sp=.5;const ln=Math.random()*3|0;if(Math.random()<.3){const m=mk(new B(1.8,.6,.6),E(0xef4444,1),(ln-1)*LX,.3,-90);sc.add(m);items.push({m,ob:true,ln})}else coin(ln,-90)}}
+  else{gate.g.position.z+=v*dt;if(!gate.done&&gate.g.position.z>=0){gate.done=true;resolve(gate,st.lane===gate.q.a)}if(gate.g.position.z>9){sc.remove(gate.g);gate=null;st.wait=1.8}}
+  for(let i=items.length-1;i>=0;i--){const it=items[i],m=it.m;m.position.z+=v*dt;if(!it.ob)m.rotation.y+=.12;
+   if(m.position.z>-.6&&m.position.z<.7&&it.ln===st.lane){if(it.ob){if(R.position.y<.9){hurt();sc.remove(m);items.splice(i,1);continue}}else{st.score++;sfx.coin();hud();sc.remove(m);items.splice(i,1);continue}}
+   if(m.position.z>9){sc.remove(m);items.splice(i,1)}}
+  for(let i=shards.length-1;i>=0;i--){const a=shards[i];a.v.y-=18*dt;a.m.position.addScaledVector(a.v,dt);a.m.position.z+=v*.8*dt;a.m.rotation.x+=.2;a.life-=dt*.9;a.m.scale.setScalar(Math.max(.01,a.life));if(a.life<=0){sc.remove(a.m);shards.splice(i,1)}}}
+ const mv=d=>{if(st.run){const n=Math.max(0,Math.min(2,st.lane+d));if(n!==st.lane){st.lane=n;if(R.position.y<=.02)st.vy=7;sfx.coin()}}},jp=()=>{if(st.run&&R.position.y<=.02)st.vy=12};
+ const kd=e=>{const c=e.key;if(c==='ArrowLeft'||c==='a')mv(-1);else if(c==='ArrowRight'||c==='d')mv(1);else if(c==='ArrowUp'||c===' '||c==='w'){jp();e.preventDefault()}};
+ addEventListener('keydown',kd);Q('#bl').onclick=()=>mv(-1);Q('#br').onclick=()=>mv(1);Q('#bj').onclick=jp;
+ let x0=0,y0=0;r.domElement.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});r.domElement.addEventListener('pointerup',e=>{const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))mv(dx>0?1:-1);else if(dy<-30)jp()});
+ cam.position.set(0,4.3,7.6);cam.lookAt(0,1.5,-10);intro();
+ (function tick(){if(!document.body.contains(root)){removeEventListener('keydown',kd);r.dispose();return}requestAnimationFrame(tick);const n=performance.now(),dt=Math.min(.05,(n-st.last)/1000);st.last=n;if(st.run)step(dt);r.render(sc,cam)})()}
+/* ===== Team popup ===== */
+function showTeam(){const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="res tm"><div class="tr">✨</div><h2>فريق العمل</h2><div><span>إيمان</span><span>علياء</span><span>مريم</span><span>أمة</span></div><p>شكراً وتقديراً لكل عضوة من فريق العمل على جهدها الجميل في إعداد محتوى المنصة، فبفضلكنّ صارت مرجعاً أوضح وأمتع للطلاب.</p><div class="rt"><button class="btn gold">إغلاق</button></div></div>';m.onclick=e=>{if(e.target===m||e.target.closest('button'))m.remove()};document.body.appendChild(m)}
+/* ===== Final-exam summary data: [lesson, [[name,type,text,howToUse,exampleQ,solution]]] ===== */
+const SUMMARY={
+3:[['الدرس 1: تصنيف المثلثات',[['تصنيف المثلثات','تعريف','بالزوايا: حاد (كل زواياه أقل من {{90°}})، قائم (زاوية {{90°}})، منفرج (زاوية أكبر من {{90°}}). بالأضلاع: متطابق الأضلاع (ثلاثة متساوية)، متطابق الضلعين (ضلعان على الأقل)، مختلف الأضلاع.','ابحث عن أكبر زاوية أولاً، ثم عن الأضلاع المتساوية.','أضلاع المثلث {{10, 7, 7}}: كيف يصنف؟','ضلعان متساويان ({{7}} و {{7}}) والثالث مختلف ← متطابق الضلعين.']]],
+ ['الدرس 2: زوايا المثلثات',[['مجموع زوايا المثلث','نظرية','{{m∠A + m∠B + m∠C = 180°}}.','عند معرفة زاويتين وطلب الثالثة: اجمع ثم اطرح من {{180}}.','{{m∠A = 48°}} و {{m∠B = 77°}}، أوجد {{m∠C}}.','{{48 + 77 = 125}} ثم {{180 − 125 = 55}}، إذن {{m∠C = 55°}}.'],['نظرية الزاوية الخارجية','نظرية','قياس الزاوية الخارجية = مجموع قياسي الزاويتين الداخليتين البعيدتين.','حين يُمدّ ضلع وتُطلب الزاوية الخارجية: اجمع البعيدتين مباشرة.','داخليتان بعيدتان {{35°}} و {{70°}}، أوجد الخارجية.','{{35 + 70 = 105}}، إذن الزاوية الخارجية {{105°}}.']]],
+ ['الدرس 3: المثلثات المتطابقة',[['تعريف التطابق','تعريف','المثلثان المتطابقان تتطابق أضلاعهما وزواياهما المتناظرة، وترتيب الرؤوس في الكتابة يحدد التناظر.','اكتب التناظر من ترتيب الرؤوس ثم ساوِ الأطوال أو القياسات.','{{△ABC ≅ △DFE}} و {{AB = 3x − 1}} و {{DF = 2x + 6}}، أوجد {{AB}}.','{{AB ↔ DF}} ← {{3x − 1 = 2x + 6}} ← {{x = 7}} ← {{AB = 3(7) − 1 = 20}}.']]],
+ ['الدرس 4: إثبات التطابق SSS و SAS',[['مسلمتا SSS و SAS','مسلمة','{{SSS}}: ثلاثة أضلاع متناظرة متطابقة. {{SAS}}: ضلعان والزاوية المحصورة بينهما.','ثلاثة أضلاع معطاة ← {{SSS}}. ضلعان والزاوية التي بينهما ← {{SAS}}.','{{AB ≅ DE}} و {{∠B ≅ ∠E}} و {{BC ≅ EF}}: أي مسلمة؟','الزاوية بين الضلعين المتطابقين ← {{SAS}}.']]],
+ ['الدرس 5: إثبات التطابق ASA و AAS',[['مسلمة ASA ونظرية AAS','مسلمة ونظرية','{{ASA}}: زاويتان والضلع المحصور بينهما. {{AAS}}: زاويتان وضلع غير محصور. أما {{AAA}} و {{SSA}} فلا تكفيان.','حدّد موقع الضلع المعطى: بين الزاويتين ← {{ASA}}، وخارجهما ← {{AAS}}.','زاويتان متطابقتان وضلع ليس بينهما: أي طريقة؟','الضلع غير محصور ← {{AAS}}.']]],
+ ['الدرس 6: المثلثات المتطابقة الضلعين والأضلاع',[['نظرية المثلث المتطابق الضلعين','نظرية','زاويتا القاعدة متطابقتان، وعكسها صحيح. والمتطابق الأضلاع قياس كل زاوية فيه {{60°}}.','ابدأ بتحديد الضلعين المتساويين ثم القاعدة ثم طبّق {{180°}}.','{{AB ≅ AC}} و {{m∠A = 40°}}، أوجد {{m∠C}}.','{{180 − 40 = 140}} ثم {{140 ÷ 2 = 70}}، إذن {{m∠C = 70°}}.']]],
+ ['الدرس 7: المثلثات والبرهان الإحداثي',[['قانونا المسافة والمنتصف','قانون','المسافة: {{d = √((x₂ − x₁)² + (y₂ − y₁)²)}}. المنتصف: {{((x₁ + x₂)/2, (y₁ + y₂)/2)}}.','المسافة لإثبات تساوي الأضلاع، والمنتصف لإثبات التنصيف.','أوجد {{AC}} حيث {{A(0, 0)}} و {{C(3, 4)}}.','{{3² + 4² = 9 + 16 = 25}} ثم {{√25 = 5}}.']]]],
+4:[['الدرس 1: المنصفات في المثلث',[['نظرية العمود المنصف','نظرية','كل نقطة على العمود المنصف لقطعة تبعد بعدين متساويين عن طرفيها.','عندما تُعطى عبارتان جبريتان لطولين من النقطة نفسها: ساوِ بينهما.','{{CB = 2x + 9}} و {{CA = 4x − 3}}، أوجد {{CA}}.','{{4x − 3 = 2x + 9}} ← {{x = 6}} ← {{CA = 4(6) − 3 = 21}}.'],['نظرية منصف الزاوية','نظرية','كل نقطة على منصف زاوية تبعد بعدين متساويين عن ضلعيها، ومنصفات الزوايا تتلاقى في مركز الدائرة الداخلية.','اذكرها عند ذكر الأبعاد العمودية عن الأضلاع أو الدائرة الداخلية.','ما نقطة تلاقي منصفات زوايا المثلث؟','مركز الدائرة الداخلية للمثلث.']]],
+ ['الدرس 2: القطع المتوسطة والارتفاعات',[['نظرية مركز المثلث','نظرية','القطع المتوسطة تتلاقى في مركز المثلث، ويبعد عن كل رأس ثلثي طول القطعة المتوسطة: {{AG = (2/3) AD}}.','إذا أُعطي جزء من متوسطة: الجزء الطويل ضعف القصير، والكل {{3}} أمثال القصير.','{{AD = 18}}، أوجد {{AG}}.','{{18 ÷ 3 = 6}} ثم {{6 × 2 = 12}}.'],['ملتقى الارتفاعات','تعريف','يقع داخل المثلث الحاد، وعند رأس الزاوية القائمة، وخارج المنفرج.','اربط موقع النقطة بنوع المثلث.','أين يقع ملتقى الارتفاعات في المنفرج؟','خارج المثلث.']]],
+ ['الدرس 3: المتباينات في المثلث',[['الضلع الأطول والزاوية الكبرى','نظرية','في أي مثلث يقابل الضلعَ الأطول أكبرُ زاوية، والأقصرَ أصغرُها.','رتّب الأضلاع ثم اربط كل ضلع بالزاوية المقابلة له.','{{PR = 6}} و {{PQ = 8}} و {{QR = 11}}: رتّب الزوايا من الأصغر.','{{PR}} يقابل {{∠Q}}، {{PQ}} يقابل {{∠R}}، {{QR}} يقابل {{∠P}}: {{∠Q, ∠R, ∠P}}.']]],
+ ['الدرس 4: البرهان غير المباشر',[['خطوات البرهان غير المباشر','قاعدة','١) افترض أن النتيجة خاطئة. ٢) استنتج تناقضاً. ٣) الافتراض خاطئ فالنتيجة صحيحة.','أول سطر دائماً: نفي المطلوب إثباته.','ما افتراض إثبات {{x > 5}}؟','النفي: {{x ≤ 5}}.']]],
+ ['الدرس 5: متباينة المثلث',[['متباينة المثلث','نظرية','مجموع طولي أي ضلعين أكبر من الضلع الثالث، فالثالث بين الفرق والمجموع.','للتحقق: اجمع أصغر عددين وقارن بالأكبر. لمدى الضلع الثالث: الفرق < x < المجموع.','ضلعان {{9}} و {{4}}: أصغر عدد طبيعي للثالث؟','{{9 − 4 = 5}} و {{9 + 4 = 13}} ← {{5 < x < 13}} ← {{6}}.']]],
+ ['الدرس 6: المتباينات في مثلثين',[['متباينة SAS (المفصلة) وعكسها','نظرية','إذا تطابق ضلعان في مثلثين وكانت الزاوية المحصورة في الأول أكبر فالضلع الثالث فيه أطول، والعكس.','ضلعان متطابقان وزاويتان مختلفتان: قارن الزاويتين فهي تحدد الضلعين الثالثين.','{{m∠B = 52°}} و {{m∠E = 74°}} مع تطابق الضلعين: قارن {{AC}} و {{DF}}.','{{52 < 74}} ← {{AC < DF}}.']]]]};
+function review(){const a=$('#app'),c=S.rv||3,tt=['الثالث','الرابع'];
+ a.innerHTML=`<div class="neon"><h2>ملخص الاختبار النهائي 📚</h2><p class="sub">أهم التعريفات والنظريات والمسلمات والقوانين حسب الدروس، مع مفتاح الحل ومثال محلول.</p><div class="tabs">${[3,4].map(n=>`<button class="${n===c?'on':''}" onclick="S.rv=${n};review()">الفصل ${tt[n-3]}: ${CHAPTERS[n-1].ar}</button>`).join('')}</div>${SUMMARY[c].map(l=>`<h3 style="color:var(--gold)">${l[0]}</h3>`+l[1].map(e=>`<div class="card rv"><b>${e[0]}</b><span class="b">${e[1]}</span><p>${T(e[2])}</p><div class="xp"><b>كيف نستعملها في الاختبار؟</b><p>${T(e[3])}</p></div><div class="sm"><b>مثال محلول</b><p>${T(e[4])}</p><p>${T(e[5])}</p></div></div>`).join('')).join('')}</div>`}
+/* ===== Mulhim AI: floating, draggable assistant ===== */
+document.body.insertAdjacentHTML('beforeend','<div class="mh-dot" id="mhd" title="مُلهِم AI">✨<small>مُلهِم AI</small></div><div class="mhw" id="mhw" hidden><div class="mhh" id="mhh"><span>✨ مُلهِم AI</span><span><button id="mn" title="تصغير">—</button><button id="mx" title="تكبير">▢</button><button id="cl" title="إغلاق">✕</button></span></div><div class="mhb" id="mhb"></div><div class="mhf"><input id="mhi" placeholder="اكتب سؤالك..." autocomplete="off"><button class="btn gold" id="mhs">إرسال</button></div></div>');
+(function(){const W=document.getElementById('mhw'),D=document.getElementById('mhd'),Bd=document.getElementById('mhb'),I=document.getElementById('mhi'),H=[];
+ function drag(el,h,tap){let sx,sy,ox,oy,mv=0,on=false;h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;on=true;mv=0;sx=e.clientX;sy=e.clientY;const b=el.getBoundingClientRect();ox=b.left;oy=b.top;h.setPointerCapture(e.pointerId)});
+  h.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;mv=Math.max(mv,Math.abs(dx)+Math.abs(dy));if(mv>5&&!W.classList.contains('max')||el===D&&mv>5){el.style.right='auto';el.style.bottom='auto';el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,ox+dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-40,oy+dy))+'px'}});
+  h.addEventListener('pointerup',()=>{if(on&&mv<=5&&tap)tap();on=false})}
+ const fmt=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\{\{(.+?)\}\}/g,'<bdi class="ltr">$1</bdi>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+ const add=(c,t,raw)=>{const d=document.createElement('div');d.className=c;d.innerHTML=raw?t:fmt(t);Bd.appendChild(d);Bd.scrollTop=Bd.scrollHeight;return d};
+ const SYS='أنت «مُلهِم AI»، مساعد ودود لطلاب الصف الأول الثانوي في الرياضيات (المنهج السعودي) ومساعد عام يجيب عن أي سؤال. أجب بالعربية الفصحى المبسطة، وبشرح خطوة بخطوة دون القفز فوق أي عملية حسابية. اكتب كل الأرقام والرموز والمعادلات وأسماء الرؤوس بالإنجليزية داخل {{ }} مثل {{△ABC ≅ △DEF}} و {{x = 6}}. اختصر ما أمكن وكن مشجعاً.';
+ const flat=()=>[3,4].flatMap(n=>SUMMARY[n].flatMap(l=>l[1]));
+ function local(m){const t=m.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if(/وقت|جدول|مذاكر|أنظم/.test(t))return 'خطة مذاكرة مقترحة:\n١) قسّم وقتك إلى جلسات {{25}} دقيقة تتخللها راحة {{5}} دقائق.\n٢) خصّص يوماً لكل درس: اقرأ القوانين في «ملخص الاختبار النهائي» ثم حلّ أسئلة الدرس.\n٣) راجع أخطاءك في آخر كل يوم لمدة {{15}} دقيقة.\n٤) قبل الاختبار بيوم: ملخص القوانين ثم اختبار سريع.';
+  if(S.cur&&typeof S.ch==='number'&&/السؤال|ساعدني|الحل|افهم|طريقة/.test(t)){const q=S.cur,sm=q.steps?{law:q.law,steps:q.steps}:SMART[q.id];if(sm)return 'سنحلّ السؤال المفتوح خطوة بخطوة:\n**القانون:** '+sm.law+'\n'+sm.steps.map((x,i)=>(i+1)+') '+x).join('\n')}
+  const eq=t.match(/([0-9xX+\-*/().\s]+)=([0-9xX+\-*/().\s]+)/);
+  if(eq&&/x/i.test(eq[0])){try{const f=x=>Function('x','return '+('('+eq[1]+')-('+eq[2]+')').replace(/X/g,'x').replace(/(\d)\s*x/g,'$1*x').replace(/\)\s*\(/g,')*('))(x),f0=f(0),a=f(1)-f0;if(a)return 'نحلّ المعادلة بنقل الحدود: نجمع حدود {{x}} في طرف والأعداد في الطرف الآخر ثم نقسم على معامل {{x}}.\nالناتج: {{x = '+Math.round(-f0/a*1000)/1000+'}}'}catch(e){}}
+  const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+  if(/مثلث/.test(t)&&nums.length===3){const [a,b,c]=nums.sort((x,y)=>x-y);return 'نستخدم متباينة المثلث: مجموع أصغر ضلعين يجب أن يكون أكبر من الأكبر.\n{{'+a+' + '+b+' = '+(a+b)+'}} و الضلع الأكبر {{'+c+'}}.\n'+((a+b>c)?'{{'+(a+b)+' > '+c+'}} ← تكوّن مثلثاً ✅':'{{'+(a+b)+' ≤ '+c+'}} ← لا تكوّن مثلثاً ❌')}
+  if(/^[0-9+\-*/().\s×÷^]+$/.test(t.trim())&&/[+\-*/×÷^]/.test(t)){try{return 'الناتج: {{'+Math.round(Function('return '+t.replace(/×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**'))()*1e6)/1e6+'}}'}catch(e){}}
+  const ws=t.split(/\s+/).filter(w=>w.length>2);let best=null,bs=0;flat().forEach(e=>{const h=e[0]+' '+e[2],sc=ws.filter(w=>h.includes(w)).length;if(sc>bs){bs=sc;best=e}});
+  if(best)return '**'+best[0]+'** ('+best[1]+')\n'+best[2]+'\n**متى نستعملها؟** '+best[3]+'\n**مثال:** '+best[4]+'\n'+best[5];
+  return 'أنا معك! اكتب لي مسألة (مثل {{3x + 2 = 11}} أو أطوال مثلث {{5, 7, 10}})، أو اسأل عن أي قانون، أو قل «ساعدني في السؤال» لأشرح السؤال المفتوح، أو «نظّم وقت مذاكرتي». (يعمل الآن بالوضع المحلي لأن محرك Claude غير متاح خارج بيئته.)'}
+ async function ask(m){let ctx='';const q=S.cur;if(q&&typeof S.ch==='number')ctx='\nالسؤال المفتوح أمام الطالب الآن: '+q.q+' | الخيارات: '+q.o.join(' / ')+' | الإجابة الصحيحة: '+q.o[q.a]+' (لا تكشفها مباشرة، وجّه الطالب بالخطوات إلا إذا طلبها صراحة).';
+  if(window.claude&&window.claude.complete){try{const r=await window.claude.complete(SYS+ctx+'\n\nالمحادثة:\n'+H.slice(-6).map(x=>(x[0]?'الطالب: ':'مُلهِم: ')+x[1]).join('\n')+'\nالطالب: '+m+'\nمُلهِم:');return typeof r==='string'?r:(r&&(r.text||r.completion))||String(r)}catch(e){}}
+  return local(m)}
+ async function send(t){t=(t||I.value).trim();if(!t)return;I.value='';add('bu',t);H.push([1,t]);const w=add('ba','…يكتب');const r=await ask(t);w.innerHTML=fmt(r);H.push([0,r]);Bd.scrollTop=Bd.scrollHeight;sfx.coin()}
+ add('ba','أهلاً! أنا <b>مُلهِم AI</b> ✨ أجيب عن أي سؤال: مسألة رياضيات، شرح مفهوم من الصفر، تنظيم المذاكرة، أو مساعدتك في السؤال المفتوح أمامك. <div><button class="chip">ساعدني في السؤال</button><button class="chip">نظّم لي وقت المذاكرة</button><button class="chip">اشرح متباينة المثلث</button></div>',1);
+ Bd.addEventListener('click',e=>{if(e.target.classList.contains('chip'))send(e.target.textContent)});
+ document.getElementById('mhs').onclick=()=>send();I.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+ const open=()=>{W.hidden=false;W.classList.remove('min');I.focus()};
+ drag(D,D,()=>{W.hidden?open():W.hidden=true});drag(W,document.getElementById('mhh'));
+ document.getElementById('cl').onclick=()=>W.hidden=true;document.getElementById('mn').onclick=()=>W.classList.toggle('min');document.getElementById('mx').onclick=()=>{W.classList.remove('min');W.classList.toggle('max')}})();
+/* ===== 3D engine ===== */
+const VIEWS=[];
+function spr(t,col,sc){const cv=document.createElement('canvas');cv.width=320;cv.height=96;const x=cv.getContext('2d');x.font='bold 44px Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;x.fillText(t,160,48);const tx=new THREE.CanvasTexture(cv);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));s.scale.set(3.2*sc,.96*sc,1);s.userData={x,tx,col};return s}
+function setSpr(s,t,col){const d=s.userData;d.x.clearRect(0,0,320,96);d.x.fillStyle=col||d.col;d.x.fillText(t,160,48);d.tx.needsUpdate=true}
+function mkView(el,fig){
+ const w=el.clientWidth||320,h=260,r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(w,h);r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.prepend(r.domElement);
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,w/h,.1,100);cam.position.z=fig.hinge?15:11;
+ sc.add(new THREE.AmbientLight(0xffffff,.5));[[0x22d3ee,-5,4,5],[0xa855f7,5,-3,4]].forEach(a=>{const l=new THREE.PointLight(a[0],1.7,40);l.position.set(a[1],a[2],a[3]);sc.add(l)});const dl=new THREE.DirectionalLight(0xfbbf24,.6);dl.position.set(0,5,3);sc.add(dl);
+ const g=new THREE.Group();sc.add(g);
+ const P=k=>new THREE.Vector3(fig.pts[k][0],fig.pts[k][1],0);
+ let cx=0,cy=0,n=0;for(const k in fig.pts){cx+=fig.pts[k][0];cy+=fig.pts[k][1];n++}cx/=n;cy/=n;
+ const out=(v,d)=>{const o=new THREE.Vector3(v.x-cx,v.y-cy,0);if(o.length()<.01)o.set(0,1,0);return v.clone().add(o.normalize().multiplyScalar(d))};
+ const base=[],unk=[],labels={};
+ const mat=(c,op)=>new THREE.MeshStandardMaterial({color:c,emissive:0x000000,transparent:true,opacity:op});
+ const bar=(a,b,m,rad)=>{const d=b.clone().sub(a),len=d.length(),me=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,10),m);me.position.copy(a.clone().add(b).multiplyScalar(.5));me.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());g.add(me)};
+ (fig.faces||[]).forEach(f=>{const gm=new THREE.BufferGeometry().setFromPoints(f.map(P));gm.setIndex([0,1,2]);gm.computeVertexNormals();g.add(new THREE.Mesh(gm,new THREE.MeshPhysicalMaterial({color:0x67e8f9,transparent:true,opacity:.17,roughness:.05,metalness:.2,clearcoat:1,side:THREE.DoubleSide})))});
+ fig.segs.forEach(s=>{const a=P(s[0]),b=P(s[1]),u=!!s[3];
+  if(u){const m=mat(0x8b93a8,.45);unk.push(m);for(let i=0;i<8;i++)bar(a.clone().lerp(b,i/8+.01),a.clone().lerp(b,(i+.6)/8),m,.1)}
+  else{const m=mat(0x2dd4bf,1);base.push(m);bar(a,b,m,.07)}
+  if(s[2]){const l=spr(s[2],u?'#9aa3bd':'#e8ecff',.75),mid=a.clone().add(b).multiplyScalar(.5);l.position.copy(out(mid,.8));g.add(l);if(u)labels.u={l,t:s[4]}}});
+const gr=new THREE.GridHelper(14,28,0x7c6be0,0x2a2470);gr.rotation.x=Math.PI/2;gr.position.z=-1.2;gr.material.transparent=true;gr.material.opacity=.35;g.add(gr);
+ (fig.arcs||[]).forEach(a=>{const m=new THREE.Mesh(new THREE.RingGeometry(.7,.76,40,1,a[1]*Math.PI/180,(a[2]-a[1])*Math.PI/180),new THREE.MeshBasicMaterial({color:0xfbbf24,side:THREE.DoubleSide}));m.position.copy(P(a[0]));g.add(m)});
+ fig.segs.forEach(s=>{if(!s[2])return;const a=P(s[0]),b=P(s[1]),u=!!s[3],d=b.clone().sub(a),m=a.clone().add(b).multiplyScalar(.5),o=out(m,.32).sub(m),A=a.clone().add(o),B=b.clone().add(o),mt=mat(u?0x8b93a8:0xfbbf24,u?.5:.9);(u?unk:base).push(mt);bar(A,B,mt,.025);bar(a,A,mt,.012);bar(b,B,mt,.012);
+  [[A,d.clone().negate()],[B,d.clone()]].forEach(x=>{const c=new THREE.Mesh(new THREE.ConeGeometry(.09,.24,8),mt);c.position.copy(x[0]);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),x[1].normalize());g.add(c)})});
+ for(const k in fig.pts){const v=P(k),sp=new THREE.Mesh(new THREE.SphereGeometry(.14,12,12),mat(0xfbbf24,1));sp.position.copy(v);g.add(sp);const l=spr(k,'#fbbf24',.55);l.position.copy(out(v,.55));g.add(l)}
+ (fig.tags||[]).forEach(t=>{const l=spr(t[0],'#fbbf24',.6);l.position.set(t[1],t[2],0);g.add(l)});
+ const V={el,r,sc,cam,g,base,unk,labels,ry:0,rx:0,dr:false,px:0,py:0,t:0,shake:0,parts:null,flash:0,pulse:0};
+ const cv=r.domElement;
+ cv.addEventListener('pointerdown',e=>{V.dr=true;V.px=e.clientX;V.py=e.clientY;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(V.dr){V.ry+=(e.clientX-V.px)*.01;V.rx+=(e.clientY-V.py)*.01;V.rx=Math.max(-1,Math.min(1,V.rx));V.px=e.clientX;V.py=e.clientY}});
+ cv.addEventListener('pointerup',()=>V.dr=false);
+ cv.addEventListener('wheel',e=>{e.preventDefault();cam.position.z=Math.max(6,Math.min(20,cam.position.z+e.deltaY*.01))},{passive:false});
+ VIEWS.push(V);return V}
+function celebrate(V){V.pulse=1;
+ const set=V.unk.length?V.unk:V.base;set.forEach(m=>{m.color.set(0x10b981);m.emissive.set(0x10b981);m.emissiveIntensity=.9;m.opacity=1});
+ if(V.labels.u)setSpr(V.labels.u.l,V.labels.u.t,'#34d399');
+ const N=70,pos=new Float32Array(N*3),vel=[];for(let i=0;i<N;i++){vel.push(new THREE.Vector3((Math.random()-.5)*.2,(Math.random()-.2)*.2,(Math.random()-.5)*.2))}
+ const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pt=new THREE.Points(gm,new THREE.PointsMaterial({color:0xfbbf24,size:.18,transparent:true,opacity:1}));V.g.add(pt);V.parts={pt,vel,pos,t:0}}
+function wrong(V){V.shake=1;V.flash=1;V.base.concat(V.unk).forEach(m=>{m.emissive.set(0xef4444);m.emissiveIntensity=.9})}
+function loop(){requestAnimationFrame(loop);
+ for(let i=VIEWS.length-1;i>=0;i--){const V=VIEWS[i];if(!document.body.contains(V.el)){V.r.dispose();VIEWS.splice(i,1);continue}
+  V.t+=.016;V.g.rotation.y=V.ry+(V.dr?0:Math.sin(V.t*.6)*.5);V.g.rotation.x=V.rx;
+  if(V.pulse>0){V.pulse-=.015;V.g.scale.setScalar(1+.14*Math.sin(Math.PI*Math.max(0,1-V.pulse)));V.ry+=.06*V.pulse}
+  if(V.shake>0){V.g.position.x=Math.sin(V.t*60)*.15*V.shake;V.shake-=.03;if(V.shake<=0){V.g.position.x=0;V.base.forEach(m=>m.emissive.set(0));V.unk.forEach(m=>m.emissive.set(0))}}
+  if(V.parts){const p=V.parts;p.t+=.016;for(let k=0;k<p.vel.length;k++){p.pos[k*3]+=p.vel[k].x;p.pos[k*3+1]+=p.vel[k].y;p.pos[k*3+2]+=p.vel[k].z}p.pt.geometry.attributes.position.needsUpdate=true;p.pt.material.opacity=Math.max(0,1-p.t/1.6);if(p.t>1.6){V.g.remove(p.pt);V.parts=null}}
+  V.r.render(V.sc,V.cam)}}
+loop();
+/* ===== UI ===== */
+const S={ch:null,l:0,tab:'mcq',real:false,solved:0,first:{},fin:{},shown:{}};
+const T=s=>s.replace(/\{\{(.+?)\}\}/g,'<bdi class="ltr">$1</bdi>');
+const $=s=>document.querySelector(s);
+function draw(){VIEWS.forEach(v=>v.el.remove());const a=$('#app');if(S.ch==='arcade'){arcade();return}if(S.ch==='review'){review();return}
+ if(S.ch==null){a.innerHTML='<div class="hero" id="hero"><div class="ht"><h1 class="ltr">Math Dimension 3D</h1><p>اكتشف الرياضيات بثلاثة أبعاد</p></div></div>'+statsHTML()+MSG+guideHTML(CHAPTERS[3],true)+'<h2>اختر الفصل</h2><div class="grid">'+CHAPTERS.map(c=>`<div class="chc ${c.status}" ${c.status!=='soon'?`onclick="S.ch=${c.n};S.l=0;S.tab='mcq';S.real=false;draw()"`:''}><div class="ic" data-k="${c.n}"></div><span class="pill ${c.status==='live'?'on':c.status==='ready'?'wait':''}">${c.status==='live'?'مفعّل':c.status==='ready'?'قريباً - جاهز لاستقبال الأسئلة':'قريباً - قيد الإضافة'}</span><h3>الفصل ${['الأول','الثاني','الثالث','الرابع'][c.n-1]}: ${c.ar}</h3><small class="ltr">${c.en}</small></div>`).join('')+'</div>';hero($('#hero'));document.querySelectorAll('.ic').forEach(e=>icon(e,+e.dataset.k));countUp();return}
+ const c=CHAPTERS.find(x=>x.n===S.ch),L=c.lessons[S.l],items=L.items.filter(i=>i.ty===S.tab);
+ a.innerHTML=`<h2>الفصل ${['الأول','الثاني','الثالث','الرابع'][c.n-1]}: ${c.ar}</h2>${guideHTML(c)}<nav>${c.lessons.map((l,i)=>`<button class="${i===S.l?'on':''}" onclick="S.l=${i};S.real=false;draw()">${i+1}. ${T(l.ar)}</button>`).join('')}</nav>
+ <button class="btn gold" onclick="S.real=!S.real;draw()">الهدف في الحياة الواقعية</button>${S.real&&L.real?`<div class="panel">${T(L.real)}</div>`:''}
+ <div class="tabs">${Object.keys(TYPES).map(k=>`<button class="${k===S.tab?'on':''}" onclick="S.tab='${k}';draw()">${TYPES[k]} (${L.items.filter(i=>i.ty===k).length})</button>`).join('')}</div>
+ ${items.length?'':'<div class="panel">'+(c.n===3?'هذا القسم جاهز لاستقبال أسئلة الفصل الثالث ورسوماته وحلوله الذكية.':'لا توجد أسئلة في هذا القسم بعد.')+'</div>'}<div id="qs"></div>`;
+ const qs=$('#qs');if(!qs)return;items.forEach(it=>{const d=document.createElement('article');d.className='card';
+  d.innerHTML=`<div class="badges"><span class="b" style="background:${LV[it.lv]}">${it.lv}</span><span class="b" style="background:${DF[it.df]}">${it.df}</span><span class="src">${{A:'(أ)',B:'(ب)'}[it.id[0]]} سؤال <bdi class="ltr">${it.id.slice(1)}</bdi></span></div>
+  <div class="body ${it.f?'f':''}"><div><div class="txt">${T(it.q)}</div>${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${T(o)}</button>`).join('')}<button class="btn gold sb" style="margin-top:8px">الحل الذكي ⚡</button></div>${it.f?'<div class="fig"><i>اسحب للتدوير · مرر للتكبير</i></div>':''}</div><div class="o"></div>`;
+  qs.appendChild(d);d.addEventListener('pointerdown',()=>{S.cur=it});if(it===items[0])S.cur=it;
+  const V=it.f?mkView(d.querySelector('.fig'),FIG[it.f]):null,o=d.querySelector('.o'),smart=`${smartHTML(it)}`;let done=false,sOn=false;
+  d.querySelector('.sb').onclick=()=>{sOn=!sOn;o.querySelector('.sm')?.remove();if(sOn&&!done)o.insertAdjacentHTML('beforeend',smart);if(done){sOn=true}};
+  d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;{const k=c.n+':'+it.id;if(S.first[k]===undefined)S.first[k]=(i===it.a)}
+   if(i===it.a){done=true;b.classList.add('ok');o.innerHTML=`<div class="xp"><b>التوضيح الرياضي</b><p style="margin:4px 0 0">${T(it.w)}</p></div>`+smart;sfx.win();S.solved++;S.fin[c.n+':'+it.id]=true;if(V)celebrate(V);setTimeout(()=>checkDone(c,S.l),900)}
+   else{b.classList.add('no');o.querySelector('.msg')?.remove();o.insertAdjacentHTML('afterbegin','<div class="msg">إجابة غير صحيحة، أعد المحاولة.</div>');sfx.err();if(V)wrong(V)}});if(S.fin[c.n+':'+it.id]){done=true;d.querySelectorAll('.opt')[it.a].classList.add('ok');o.innerHTML='<div class="xp"><b>التوضيح الرياضي</b><p style="margin:4px 0 0">'+T(it.w)+'</p></div>'+smartHTML(it);if(V)celebrate(V)}})}
+draw();
+</script>
+</body>
+</html>
